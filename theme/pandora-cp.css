@@ -87,6 +87,19 @@
 	color: var(--pd-on-primary-container);
 }
 
+/* Keep file-total-progress from crowding the Attachments tab label in flex layout */
+#attach-panel-tab > a {
+	position: relative;
+}
+
+#file-total-progress {
+	position: absolute;
+	inset-inline: var(--pd-space-3);
+	bottom: 2px;
+	margin: 0;
+	height: 2px;
+}
+
 /* Main control panel container */
 .panel.bg3 {
 	background-color: transparent;
