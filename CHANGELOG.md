@@ -27,6 +27,7 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - Fixed remaining `prosilver` color leaks across moderators/subforums labels, notifications dropdown, FAQ, UCP/MCP/profile detail lists (`dl.details`), form labels/fieldsets, checkboxes/radios, submit button alignment, and mobile user dropdown text labels.
 - Fixed notifications dropdown inner padding/hover/`mark_read` colors, MCP table header contrast, search result card widths, button hover shadows/colors, and centered submit button bars.
 - Fixed posting `Attachments` tab label clipping and styled `#file-list-container` and its table headers to match Pandora.
+- Scoped UCP/MCP `.panel.bg3 > .inner > div` grid to `:has(> #cp-menu)` so `#attach-panel` and `#file-list-container` keep their native visibility and full width.
 
 ### Removed
 - Removed unmodified inherited `prosilver` files so Pandora cleanly relies on parent-style inheritance.
