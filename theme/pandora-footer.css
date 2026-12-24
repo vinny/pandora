@@ -47,6 +47,9 @@
 .page-footer a {
 	color: var(--pd-text-muted);
 	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	gap: var(--pd-space-1);
 	transition: color var(--pd-duration-fast) var(--pd-ease-fast);
 }
 
@@ -139,19 +142,17 @@
 	margin-top: 2px;
 }
 
-.pandora-back-top {
-	display: inline-flex;
+.pandora-footer-utils {
+	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: var(--pd-space-1);
-	color: var(--pd-primary);
+	gap: var(--pd-space-2) var(--pd-space-4);
 	font-size: var(--pd-text-xs);
-	font-weight: 600;
-	text-decoration: none;
-	flex-shrink: 0;
+	color: var(--pd-text-muted);
 }
 
-.pandora-back-top:hover {
-	text-decoration: underline;
+.pandora-footer-cookies:hover {
+	color: var(--pd-primary);
 }
 
 @media (max-width: 700px) {
