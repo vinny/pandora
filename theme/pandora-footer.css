@@ -8,9 +8,14 @@
 	font-size: var(--pd-text-sm);
 }
 
+/* Match top breadcrumbs bar appearance (overrides prosilver #CADCEB navbar) */
 .page-footer .navbar {
-	border-bottom: none;
-	padding: 0 0 var(--pd-space-3);
+	background-color: var(--pd-surface-low);
+	background-image: none;
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-md);
+	padding: var(--pd-space-2) var(--pd-space-3);
+	margin: 0 0 var(--pd-space-3);
 }
 
 .page-footer ul.linklist {
@@ -30,12 +35,13 @@
 	line-height: 1.5;
 }
 
-.page-footer ul.linklist > li.rightside {
-	float: none;
+/* Push all right-side footer items flush right reliably */
+#nav-footer > li.breadcrumbs {
+	margin-inline-end: auto;
 }
 
-.page-footer ul.linklist > li.rightside:first-of-type {
-	margin-inline-start: auto;
+.page-footer ul.linklist > li.rightside {
+	float: none;
 }
 
 .page-footer a {
