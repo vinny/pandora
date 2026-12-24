@@ -1,0 +1,301 @@
+/* Pandora global color overrides (replaces prosilver colours.css defaults) */
+
+/* Base typography & dividers */
+body {
+	background-color: var(--pd-bg);
+	color: var(--pd-text);
+}
+
+h1 {
+	color: var(--pd-text);
+}
+
+h2 {
+	color: var(--pd-text);
+}
+
+h3 {
+	color: var(--pd-text);
+	border-bottom-color: var(--pd-outline-variant);
+}
+
+hr {
+	border-color: transparent;
+	border-top-color: var(--pd-outline-variant);
+}
+
+/* Global links & post links */
+a {
+	color: var(--pd-primary);
+}
+
+a:hover {
+	color: var(--pd-text);
+}
+
+th a {
+	color: var(--pd-text);
+}
+
+th a:hover {
+	color: var(--pd-primary);
+}
+
+.postlink {
+	color: var(--pd-tertiary);
+	border-bottom-color: var(--pd-tertiary);
+}
+
+.postlink:visited {
+	color: var(--pd-tertiary);
+	border-bottom-color: var(--pd-outline);
+}
+
+.postlink:hover {
+	background-color: var(--pd-surface-container);
+	color: var(--pd-text);
+}
+
+.signature a:hover {
+	color: var(--pd-primary);
+}
+
+.to-top-button {
+	background-color: var(--pd-surface-container);
+	border: 1px solid var(--pd-outline-variant);
+}
+
+.to-top-button a {
+	color: var(--pd-text-muted);
+}
+
+.to-top-button a:hover {
+	color: var(--pd-primary);
+}
+
+/* Core surfaces & legacy prosilver backgrounds */
+.bg1 {
+	background-color: var(--pd-surface);
+}
+
+.bg2 {
+	background-color: var(--pd-surface-low);
+}
+
+.bg3 {
+	background-color: var(--pd-surface-container);
+}
+
+ul.zebra-list li:nth-child(odd) {
+	background-color: var(--pd-surface);
+}
+
+ul.zebra-list li:nth-child(even) {
+	background-color: var(--pd-surface-low);
+}
+
+.panel {
+	background-color: var(--pd-surface);
+	color: var(--pd-text);
+	border: 1px solid var(--pd-outline-variant);
+}
+
+.post:target .content,
+.post:target h3 a {
+	color: var(--pd-text);
+}
+
+/* Buttons, inputs, forms & modals */
+.button {
+	background-image: none;
+	background-color: var(--pd-surface);
+	border-color: var(--pd-outline-variant);
+	color: var(--pd-text);
+}
+
+.button:hover,
+.button:focus {
+	background-image: none;
+	background-color: var(--pd-surface-container);
+	border-color: var(--pd-outline);
+	color: var(--pd-text);
+}
+
+input.button1,
+a.button1,
+.button1 {
+	background-image: none;
+	background-color: var(--pd-primary-container);
+	border-color: var(--pd-primary-container);
+	color: var(--pd-on-primary-container);
+}
+
+input.button1:hover,
+a.button1:hover,
+.button1:hover {
+	background-image: none;
+	background-color: var(--pd-primary);
+	border-color: var(--pd-primary);
+	color: var(--pd-on-primary);
+}
+
+input.button2,
+a.button2,
+.button2 {
+	background-image: none;
+	background-color: var(--pd-surface-low);
+	border-color: var(--pd-outline-variant);
+	color: var(--pd-text);
+}
+
+input.button2:hover,
+a.button2:hover,
+.button2:hover {
+	background-image: none;
+	background-color: var(--pd-surface-container);
+	border-color: var(--pd-outline);
+}
+
+.inputbox,
+select,
+textarea {
+	background-color: var(--pd-surface-low);
+	border-color: var(--pd-outline-variant);
+	color: var(--pd-text);
+}
+
+.inputbox:hover,
+select:hover,
+textarea:hover {
+	border-color: var(--pd-outline);
+}
+
+.inputbox:focus,
+select:focus,
+textarea:focus {
+	border-color: var(--pd-primary);
+	color: var(--pd-text);
+}
+
+fieldset dl:hover dt label {
+	color: var(--pd-text);
+}
+
+#phpbb_alert,
+#phpbb_confirm {
+	background-color: var(--pd-surface);
+	border-color: var(--pd-outline-variant);
+	color: var(--pd-text);
+}
+
+#phpbb_alert .alert_close {
+	color: var(--pd-text-muted);
+}
+
+#phpbb_alert .alert_close:hover {
+	color: var(--pd-text);
+}
+
+.spinner-path {
+	stroke: var(--pd-primary-container);
+}
+
+/* Status, alerts, rules & notifications */
+.error,
+dd.error {
+	color: var(--pd-error);
+}
+
+.errorbox {
+	background-color: var(--pd-error-container);
+	border: 1px solid var(--pd-error);
+	color: var(--pd-on-error-container);
+}
+
+.errorbox a {
+	color: var(--pd-on-error-container);
+	font-weight: 600;
+}
+
+.success {
+	color: var(--pd-success);
+}
+
+.successbox {
+	background-color: var(--pd-secondary-container);
+	border: 1px solid var(--pd-secondary);
+	color: var(--pd-on-secondary-container);
+}
+
+div.rules {
+	background-color: var(--pd-secondary-container);
+	color: var(--pd-on-secondary-container);
+	border-color: var(--pd-secondary);
+}
+
+div.rules a {
+	color: var(--pd-on-secondary-container);
+}
+
+.notification_list p.notification-time {
+	color: var(--pd-text-muted);
+}
+
+.notification_list li.bg2 {
+	background-color: var(--pd-surface-low);
+}
+
+.notification_list li.bg3 {
+	background-color: var(--pd-surface-container);
+}
+
+.notification_unread {
+	background-color: var(--pd-surface-container);
+	border-inline-start: 3px solid var(--pd-primary-container);
+}
+
+/* Semantic icon colors (native prosilver icon shapes untouched) */
+.icon.icon-blue,
+.c-feed-icon,
+.c-last-post-icon {
+	color: var(--pd-tertiary);
+}
+
+.icon.icon-red,
+.c-unapproved-icon {
+	color: var(--pd-primary-container);
+}
+
+.icon.icon-green,
+.c-online-icon {
+	color: var(--pd-success);
+}
+
+.icon.icon-gray,
+.icon.icon-lightgray,
+.c-subforum-icon,
+.top i {
+	color: var(--pd-text-muted);
+}
+
+.arrow-right:hover {
+	color: var(--pd-primary);
+}
+
+.row-item-link {
+	background-color: var(--pd-surface-highest);
+}
+
+.row-item-link.unread {
+	background-color: var(--pd-primary-container);
+}
+
+.c-forum-row-icon,
+.c-forum-row-icon:hover {
+	color: var(--pd-text-muted);
+}
+
+.row-item-link.unread .c-forum-row-icon,
+.row-item-link.unread .c-forum-row-icon:hover {
+	color: var(--pd-on-primary-container);
+}
