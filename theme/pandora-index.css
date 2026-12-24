@@ -453,3 +453,45 @@ form.headerspace h3 {
 	text-transform: none;
 	letter-spacing: 0;
 }
+
+/* =====================================================================
+   Responsive breakpoints (index layouts)
+   ===================================================================== */
+@media (max-width: 960px) {
+	[data-pandora-layout="cards-sidebar"] .pandora-index-grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.forabg li.header dl.row-item,
+	ul.topiclist.forums > li.row dl.row-item {
+		grid-template-columns: minmax(0, 1fr) 72px 72px 190px;
+	}
+}
+
+@media (max-width: 700px) {
+	.forabg li.header dl.row-item,
+	ul.topiclist.forums > li.row dl.row-item {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.forabg li.header dd,
+	ul.topiclist.forums > li.row dd.topics,
+	ul.topiclist.forums > li.row dd.posts,
+	ul.topiclist.forums > li.row dd.lastpost {
+		display: none;
+	}
+
+	[data-pandora-layout="cards-full"] ul.topiclist.forums,
+	[data-pandora-layout="cards-sidebar"] ul.topiclist.forums {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	[data-pandora-layout="cards-full"] ul.topiclist.forums > li.row dd.lastpost,
+	[data-pandora-layout="cards-sidebar"] ul.topiclist.forums > li.row dd.lastpost {
+		display: block;
+	}
+
+	.pandora-layout-bar {
+		justify-content: flex-start;
+	}
+}
