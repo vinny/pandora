@@ -1,5 +1,5 @@
-/* Pandora for phpBB 4 | parent: prosilver | light default + dark mode | Stitch Paintball Cenario v2 | Hallmark floor */
-/* Critique: no literal colors or fonts outside this file; no transition:all; no tracked-caps labels; no card-in-card nesting */
+/* Pandora for phpBB 4 | parent: prosilver | light default + dark mode */
+/* Design tokens: all colors, fonts, spacing, and radii are declared here */
 
 :root {
 	/* Brand & semantic accents */
