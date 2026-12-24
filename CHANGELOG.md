@@ -19,6 +19,7 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - `theme/print.css` importing `../../prosilver/theme/print.css`.
 - `theme/plupload.css` importing `../../prosilver/theme/plupload.css` so attachment status icons resolve cleanly.
 - `table.zebra-list` cell overrides (`td`) and tab `margin`/`flex-shrink` fixes so attachment rows and tabs display cleanly without clipping.
+- Positioned `#file-total-progress` absolutely inside `#attach-panel-tab > a` so it no longer squeezes the `Attachments` tab label.
 - `README.md` with installation, configuration, and structure documentation.
 
 ### Changed
