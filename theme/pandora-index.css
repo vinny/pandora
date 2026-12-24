@@ -396,6 +396,28 @@ ul.topiclist.forums dd.lastpost a.lastsubject:hover {
 
 /* Stat blocks & quick login */
 .pandora-index-sidebar {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	gap: var(--pd-space-5);
+	align-items: stretch;
+}
+
+.pandora-index-sidebar .stat-block.online-list {
+	grid-column: span 7;
+	order: 1;
+}
+
+.pandora-index-sidebar .stat-block.statistics {
+	grid-column: span 5;
+	order: 2;
+}
+
+.pandora-index-sidebar .stat-block.birthday-list {
+	grid-column: 1 / -1;
+	order: 3;
+}
+
+[data-pandora-layout="cards-sidebar"] .pandora-index-sidebar {
 	display: flex;
 	flex-direction: column;
 	gap: var(--pd-space-4);
@@ -405,16 +427,19 @@ ul.topiclist.forums dd.lastpost a.lastsubject:hover {
 	background-color: var(--pd-surface);
 	border: 1px solid var(--pd-outline-variant);
 	border-radius: var(--pd-radius-lg);
-	padding: var(--pd-space-4);
+	padding: var(--pd-space-5);
 	margin: 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--pd-space-3);
 }
 
 .stat-block h3 {
-	margin: 0 0 var(--pd-space-2);
+	margin: 0;
 	padding: 0 0 var(--pd-space-2);
 	border-bottom: 1px solid var(--pd-outline-variant);
 	color: var(--pd-text);
-	font-size: var(--pd-text-body);
+	font-size: var(--pd-text-h3);
 	font-weight: 700;
 	text-transform: none;
 	letter-spacing: 0;
@@ -434,6 +459,43 @@ ul.topiclist.forums dd.lastpost a.lastsubject:hover {
 	color: var(--pd-text-muted);
 	font-size: var(--pd-text-sm);
 	line-height: 1.55;
+}
+
+/* 2x2 Statistics metric grid */
+.stat-block.statistics .pandora-stats-tiles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--pd-space-3);
+}
+
+.pandora-stat-tile {
+	display: flex;
+	flex-direction: column-reverse;
+	gap: 2px;
+	padding: var(--pd-space-3);
+	background-color: var(--pd-surface-low);
+	border-radius: var(--pd-radius-md);
+	color: var(--pd-text-muted);
+	font-size: var(--pd-text-xs);
+	line-height: 1.35;
+}
+
+.pandora-stat-tile strong,
+.pandora-stat-tile a {
+	font-size: var(--pd-text-body);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	color: var(--pd-text);
+	overflow-wrap: break-word;
+}
+
+.pandora-stat-tile-user a {
+	color: var(--pd-primary);
+	text-decoration: none;
+}
+
+.pandora-stat-tile-user a:hover {
+	text-decoration: underline;
 }
 
 /* Quick login card */
@@ -460,6 +522,12 @@ form.headerspace h3 {
 @media (max-width: 960px) {
 	[data-pandora-layout="cards-sidebar"] .pandora-index-grid {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.pandora-index-sidebar .stat-block.online-list,
+	.pandora-index-sidebar .stat-block.statistics,
+	.pandora-index-sidebar .stat-block.birthday-list {
+		grid-column: 1 / -1;
 	}
 
 	.forabg li.header dl.row-item,
