@@ -285,6 +285,15 @@ ul.nav-main .header-avatar:hover {
 	fill: currentColor;
 }
 
+.headerbar .c-hero-logo g,
+.headerbar .c-hero-logo path {
+	fill: var(--pd-text);
+}
+
+:root:not([data-theme="dark"]) .headerbar .c-hero-logo img {
+	filter: brightness(0.15) saturate(0);
+}
+
 .c-hero-logo {
 	display: inline-flex;
 	align-items: center;
