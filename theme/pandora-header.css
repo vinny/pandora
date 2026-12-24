@@ -521,6 +521,11 @@ ul.nav-breadcrumbs.navlinks {
 		display: none;
 	}
 
+	/* Keep dropdown menu item labels visible (prosilver hides .nav-main .rightside a span) */
+	.nav-main .rightside .dropdown-contents a span {
+		display: inline;
+	}
+
 	ul.nav-main > li > a.pandora-nav-login,
 	ul.nav-main > li > a.pandora-nav-register {
 		padding: var(--pd-space-1) var(--pd-space-3);
