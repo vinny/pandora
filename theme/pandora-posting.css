@@ -96,12 +96,64 @@
 	border-color: var(--pd-primary);
 }
 
-/* Options panel: clean 2-column checkbox grid */
+/* Attached tab strip & panel frame (Options / Attachments / Poll) */
+#tabs.sub-panels {
+	margin: var(--pd-space-4) 0 0;
+	padding: var(--pd-space-2) var(--pd-space-3) 0;
+	background-color: var(--pd-surface-low);
+	border: 1px solid var(--pd-outline-variant);
+	border-bottom: none;
+	border-radius: var(--pd-radius-lg) var(--pd-radius-lg) 0 0;
+}
+
+#tabs.sub-panels ul {
+	gap: var(--pd-space-1);
+	margin: 0;
+}
+
+#tabs.sub-panels .tab > a,
+#tabs.sub-panels .tab > a:hover {
+	padding: var(--pd-space-2) var(--pd-space-4);
+	background-color: transparent;
+	border: 1px solid transparent;
+	border-bottom: none;
+	border-radius: var(--pd-radius-md) var(--pd-radius-md) 0 0;
+	color: var(--pd-text-muted);
+	margin: 0;
+}
+
+#tabs.sub-panels .tab > a:hover {
+	color: var(--pd-text);
+	background-color: var(--pd-surface-container);
+}
+
+#tabs.sub-panels .activetab > a,
+#tabs.sub-panels .activetab > a:hover {
+	background-color: var(--pd-surface);
+	border-color: var(--pd-outline-variant);
+	border-bottom: 1px solid var(--pd-surface);
+	margin-bottom: -1px;
+	color: var(--pd-primary);
+	position: relative;
+	z-index: 2;
+}
+
+#options-panel,
+#attach-panel,
+#poll-panel {
+	margin: 0 0 var(--pd-space-4);
+	padding: var(--pd-space-5);
+	background-color: var(--pd-surface);
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: 0 0 var(--pd-radius-lg) var(--pd-radius-lg);
+}
+
+/* Keep options content stacked vertically */
 #options-panel .fields1 {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: var(--pd-space-2) var(--pd-space-5);
-	padding: var(--pd-space-2) 0;
+	display: flex;
+	flex-direction: column;
+	gap: var(--pd-space-2);
+	padding: var(--pd-space-1) 0;
 }
 
 #options-panel .fields1 > div > label {
@@ -111,12 +163,10 @@
 	color: var(--pd-text);
 	font-size: var(--pd-text-sm);
 	cursor: pointer;
-	min-width: 0;
 }
 
 #options-panel .fields1 > hr,
 #options-panel .fields1 > dl {
-	grid-column: 1 / -1;
 	padding: var(--pd-space-2) 0;
 }
 
@@ -126,7 +176,9 @@
 		width: 100%;
 	}
 
-	#options-panel .fields1 {
-		grid-template-columns: minmax(0, 1fr);
+	#options-panel,
+	#attach-panel,
+	#poll-panel {
+		padding: var(--pd-space-4);
 	}
 }
