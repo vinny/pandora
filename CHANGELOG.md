@@ -5,8 +5,21 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 ## [1.0.0] - 2026-12-24
 
 ### Added
-- Initialized Git repository with the phpBB 4 `prosilver` base.
-- Added `CHANGELOG.md` to track style updates.
+- `theme/pandora-tokens.css` with light (default) and dark mode CSS custom properties, system font stack, spacing, radii, focus styles, and reduced-motion support.
+- `template/pandora_config.html` with Twig macros for admin defaults (`default_layout`, `default_theme`, `show_theme_toggle`, `show_layout_switcher`).
+- `template/pandora.js` for theme toggling, forum index layout switching, and sticky navbar scroll detection.
+- `theme/pandora-header.css` for the sticky rounded navbar, search trigger on scroll, circular icon buttons with corner badges, guest login/register buttons, styled user dropdown, and unified top/footer breadcrumbs.
+- `theme/pandora-footer.css` and minimalist card layout in `template/overall_footer.html` with delete cookies, timezone, and theme toggle.
+- `theme/pandora-index.css` supporting `classic`, `cards-full`, and `cards-sidebar` index layouts, inline topic/post counts with native icons in card modes, right-aligned forum images, and 12-column online/statistics/birthday blocks.
+- `theme/pandora-viewforum.css` for topic lists, action bars, search pill, pagination, announcements, and mobile-safe display options dropdown.
+- `theme/pandora-viewtopic.css` for single-surface post cards, author sidebar, quotes, code boxes, quick reply panels, and responsive mobile headers.
+- `theme/pandora-responsive.css` for small mobile polish and basic RTL (`body.rtl`) compatibility.
+- `README.md` with installation, configuration, and structure documentation.
 
 ### Changed
-- Updated `composer.json` with Pandora style metadata (`1.0.0`) and set `prosilver` as parent style.
+- Updated `composer.json` with Pandora metadata (`1.0.0`) and `parent-style: prosilver`.
+- Updated `theme/stylesheet.css` to import `../../prosilver/theme/stylesheet.css` followed by Pandora's modular CSS files.
+- Updated `template/overall_header.html`, `template/navbar_header.html`, `template/navbar_footer.html`, `template/overall_footer.html`, `template/forumlist_body.html`, and `template/index_body.html` with minimal overrides while keeping phpBB 4 template events intact.
+
+### Removed
+- Removed unmodified inherited `prosilver` files so Pandora cleanly relies on parent-style inheritance.
