@@ -3,35 +3,13 @@
 
 	const THEME_KEY = 'pandora-theme';
 	const LAYOUT_KEY = 'pandora-layout';
-	const COLLAPSED_KEY = 'pandora-collapsed-cats';
 	const VALID_LAYOUTS = ['classic', 'cards-full', 'cards-sidebar'];
-
-	function readStorage(key) {
-		try {
-			return window.localStorage.getItem(key);
-		} catch (e) {
-			return null;
-		}
-	}
 
 	function writeStorage(key, value) {
 		try {
 			window.localStorage.setItem(key, value);
 		} catch (e) {
 			// Ignore storage errors (private mode / quota)
-		}
-	}
-
-	function readCollapsed() {
-		const raw = readStorage(COLLAPSED_KEY);
-		if (!raw) {
-			return [];
-		}
-		try {
-			const parsed = JSON.parse(raw);
-			return Array.isArray(parsed) ? parsed : [];
-		} catch (e) {
-			return [];
 		}
 	}
 
@@ -93,48 +71,9 @@
 		});
 	}
 
-	function initCategoryCollapse() {
-		const toggles = document.querySelectorAll('[data-pandora-category-toggle]');
-		if (!toggles.length) {
-			return;
-		}
-
-		let collapsed = readCollapsed();
-
-		function setCategoryState(btn, body, isCollapsed) {
-			btn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
-			body.hidden = isCollapsed;
-		}
-
-		toggles.forEach(function (btn) {
-			const id = btn.getAttribute('data-pandora-category-toggle');
-			const body = document.querySelector('[data-pandora-category-body="' + id + '"]');
-			if (!body) {
-				return;
-			}
-
-			setCategoryState(btn, body, collapsed.includes(id));
-
-			btn.addEventListener('click', function () {
-				const isCollapsed = !body.hidden;
-				setCategoryState(btn, body, isCollapsed);
-
-				if (isCollapsed && !collapsed.includes(id)) {
-					collapsed.push(id);
-				} else if (!isCollapsed) {
-					collapsed = collapsed.filter(function (item) {
-						return item !== id;
-					});
-				}
-				writeStorage(COLLAPSED_KEY, JSON.stringify(collapsed));
-			});
-		});
-	}
-
 	function init() {
 		initThemeToggle();
 		initLayoutSwitcher();
-		initCategoryCollapse();
 	}
 
 	if (document.readyState === 'loading') {
