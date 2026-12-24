@@ -11,7 +11,7 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - `template/pandora.js` for theme toggling, forum index layout switching, and sticky navbar scroll detection.
 - `theme/pandora-header.css` for the sticky rounded navbar, search trigger on scroll, circular icon buttons with corner badges, guest login/register buttons, styled user dropdown, and unified top/footer breadcrumbs.
 - `theme/pandora-footer.css` and minimalist card layout in `template/overall_footer.html` with delete cookies, timezone, and theme toggle.
-- `theme/pandora-index.css` supporting `classic`, `cards-full`, and `cards-sidebar` index layouts, inline topic/post counts with native icons in card modes, right-aligned forum images, and 12-column online/statistics/birthday blocks.
+- `theme/pandora-index.css` supporting `cards-full` (default) and `cards-sidebar` index layouts, inline topic/post counts with native icons, right-aligned forum images, and 12-column online/statistics/birthday blocks.
 - `theme/pandora-viewforum.css` for topic lists, action bars, search pill, pagination, announcements, and mobile-safe display options dropdown.
 - `theme/pandora-viewtopic.css` for single-surface post cards, author sidebar, quotes, code boxes, quick reply panels, and responsive mobile headers.
 - `theme/pandora-responsive.css` for small mobile polish and basic RTL (`body.rtl`) compatibility.
@@ -41,3 +41,4 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 
 ### Removed
 - Removed unmodified inherited `prosilver` files so Pandora cleanly relies on parent-style inheritance.
+- Removed the `classic` forum index layout; `cards-full` (**Default**) is now the default alongside `cards-sidebar` (**+ Sidebar**).
