@@ -277,6 +277,14 @@ ul.nav-main .header-avatar:hover {
 	margin: 0;
 }
 
+.headerbar h1,
+.headerbar .c-hero-heading,
+.headerbar .c-hero-logo,
+.headerbar .c-hero-logo-img {
+	color: var(--pd-text);
+	fill: currentColor;
+}
+
 .c-hero-logo {
 	display: inline-flex;
 	align-items: center;
