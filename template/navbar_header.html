@@ -110,21 +110,48 @@
 				</li>
 			{% endif %}
 
+			{% if S_DISPLAY_SEARCH %}
+				<li class="rightside pandora-nav-right-start pandora-nav-search">
+					<a href="{{ U_SEARCH }}" class="pandora-icon-btn" title="{{ lang('SEARCH') }}" aria-label="{{ lang('SEARCH') }}" role="menuitem">
+						{{ Icon('font', 'magnifying-glass', '', true) }}
+					</a>
+				</li>
+			{% endif %}
+
 			{% if S_REGISTERED_USER %}
 
 				{% EVENT navbar_header_user_profile_prepend %}
 
-				<li id="username_logged_in" class="rightside {% if CURRENT_USER_AVATAR %} no-bulletin{% endif %}">
+				{% if S_DISPLAY_PM %}
+					<li class="rightside{% if not S_DISPLAY_SEARCH %} pandora-nav-right-start{% endif %}">
+						<a href="{{ U_PRIVATEMSGS }}" class="pandora-icon-btn pandora-has-badge" title="{{ lang('PRIVATE_MESSAGES') }}" aria-label="{{ lang('PRIVATE_MESSAGES') }}" role="menuitem">
+							{{ Icon('font', 'inbox', lang('PRIVATE_MESSAGES'), true) }}<strong class="badge{% if not PRIVATE_MESSAGE_COUNT %} hidden{% endif %}">{PRIVATE_MESSAGE_COUNT}</strong>
+						</a>
+					</li>
+				{% endif %}
+
+				{% if S_NOTIFICATIONS_DISPLAY %}
+					<li class="dropdown-container dropdown-{S_CONTENT_FLOW_END} rightside{% if not S_DISPLAY_SEARCH and not S_DISPLAY_PM %} pandora-nav-right-start{% endif %}">
+						<a href="{{ U_VIEW_ALL_NOTIFICATIONS }}" id="notification-button" class="dropdown-trigger pandora-icon-btn pandora-has-badge" title="{{ lang('NOTIFICATIONS') }}" aria-label="{{ lang('NOTIFICATIONS') }}">
+							{{ Icon('font', 'bell', lang('NOTIFICATIONS'), true) }}<strong class="badge{% if not NOTIFICATIONS_COUNT %} hidden{% endif %}">{NOTIFICATIONS_COUNT}</strong>
+						</a>
+
+						{% include 'notification_dropdown.html' %}
+
+					</li>
+				{% endif %}
+
+				<li id="username_logged_in" class="rightside pandora-nav-user{% if not S_DISPLAY_SEARCH and not S_DISPLAY_PM and not S_NOTIFICATIONS_DISPLAY %} pandora-nav-right-start{% endif %}{% if CURRENT_USER_AVATAR %} no-bulletin{% endif %}">
 
 					{% EVENT navbar_header_username_prepend %}
 
 					<div class="header-profile dropdown-container">
 						<a href="{{ U_PROFILE }}" class="header-avatar dropdown-trigger">
 							{% if CURRENT_USER_AVATAR %}{% include 'avatar.html' with {'avatar_data': CURRENT_USER_AVATAR} only %} {% endif %}
-							{{ CURRENT_USERNAME_SIMPLE }}
-							{{ Icon('font', 'caret-down', '', true, '', {'style': 'color: #' ~ CURRENT_USER_GROUP_COLOR}) }}
+							<span class="pandora-username">{{ CURRENT_USERNAME_SIMPLE }}</span>
+							{{ Icon('font', 'chevron-down', '', true, 'pandora-caret') }}
 						</a>
-						<div class="dropdown">
+						<div class="dropdown pandora-user-dropdown">
 							<div class="pointer"><div class="pointer-inner"></div></div>
 							<ul class="dropdown-contents" role="menu">
 								{% if U_RESTORE_PERMISSIONS %}
@@ -165,36 +192,18 @@
 					{% EVENT navbar_header_username_append %}
 
 				</li>
-				{% if S_DISPLAY_PM %}
-					<li class="rightside">
-						<a href="{{ U_PRIVATEMSGS }}" role="menuitem">
-							{{ Icon('font', 'inbox', lang('PRIVATE_MESSAGES'), true) }}<strong class="badge{% if not PRIVATE_MESSAGE_COUNT %} hidden{% endif %}"> {PRIVATE_MESSAGE_COUNT}</strong>
-						</a>
-					</li>
-				{% endif %}
-
-				{% if S_NOTIFICATIONS_DISPLAY %}
-					<li class="dropdown-container dropdown-{S_CONTENT_FLOW_END} rightside">
-						<a href="{{ U_VIEW_ALL_NOTIFICATIONS }}" id="notification-button" class="dropdown-trigger">
-							{{ Icon('font', 'bell', lang('NOTIFICATIONS'), true) }}<strong class="badge{% if not NOTIFICATIONS_COUNT %} hidden{% endif %}">{NOTIFICATIONS_COUNT}</strong>
-						</a>
-
-						{% include 'notification_dropdown.html' %}
-
-					</li>
-				{% endif %}
 
 			{% EVENT navbar_header_user_profile_append %}
 
 			{% elseif not S_IS_BOT %}
-				<li class="rightside" >
-					<a href="{{ U_LOGIN_LOGOUT }}" title="{{ lang('LOGIN_LOGOUT') }}" accesskey="x" role="menuitem">
+				<li class="rightside{% if not S_DISPLAY_SEARCH %} pandora-nav-right-start{% endif %}">
+					<a href="{{ U_LOGIN_LOGOUT }}" class="pandora-nav-login" title="{{ lang('LOGIN_LOGOUT') }}" accesskey="x" role="menuitem">
 						{{ Icon('font', 'power-off', lang('LOGIN_LOGOUT'), false) }}
 					</a>
 				</li>
 				{% if S_REGISTER_ENABLED and not (S_SHOW_COPPA or S_REGISTRATION) %}
 					<li class="rightside">
-						<a href="{{ U_REGISTER }}" role="menuitem">
+						<a href="{{ U_REGISTER }}" class="pandora-nav-register" role="menuitem">
 							{{ Icon('font', 'pen-to-square', lang('REGISTER'), false) }}
 						</a>
 					</li>
@@ -205,7 +214,7 @@
 			{% endif %}
 
 			{% if pandora_cfg.show_theme_toggle() == '1' %}
-				<li class="rightside">
+				<li class="rightside{% if not S_DISPLAY_SEARCH and not S_REGISTERED_USER and S_IS_BOT %} pandora-nav-right-start{% endif %}">
 					<button type="button" class="pandora-theme-toggle" data-pandora-theme-toggle aria-pressed="false" aria-label="Toggle color theme" title="Toggle color theme">
 						<span class="pandora-icon-moon">{{ Icon('font', 'moon', '', true) }}</span>
 						<span class="pandora-icon-sun">{{ Icon('font', 'sun', '', true) }}</span>
