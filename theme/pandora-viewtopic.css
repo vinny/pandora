@@ -1,0 +1,327 @@
+/* Pandora viewtopic & post cards */
+
+/* Topic title */
+.topic-title {
+	margin: 0 0 var(--pd-space-3);
+	font-size: var(--pd-text-display);
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--pd-text);
+	overflow-wrap: break-word;
+	min-width: 0;
+}
+
+.topic-title a {
+	color: var(--pd-text);
+	text-decoration: none;
+}
+
+.topic-title a:hover {
+	color: var(--pd-primary);
+}
+
+/* Post card (single clean surface, no nested card-in-card) */
+.post {
+	background-color: var(--pd-surface);
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-lg);
+	margin: 0 0 var(--pd-space-4);
+	padding: 0;
+	overflow: hidden;
+}
+
+.post.bg1,
+.post.bg2,
+.post.bg3 {
+	background-color: var(--pd-surface);
+}
+
+.post > .inner {
+	display: grid;
+	grid-template-columns: 220px minmax(0, 1fr);
+	padding: 0;
+	margin: 0;
+}
+
+/* Author sidebar */
+.postprofile {
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: var(--pd-space-5) var(--pd-space-4);
+	background-color: var(--pd-surface-low);
+	border-inline-end: 1px solid var(--pd-outline-variant);
+	border-inline-start: none;
+	color: var(--pd-text-muted);
+	font-size: var(--pd-text-xs);
+	line-height: 1.5;
+	min-width: 0;
+}
+
+.postprofile dt {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: var(--pd-space-2);
+	margin-bottom: var(--pd-space-3);
+}
+
+.postprofile .avatar-container {
+	display: flex;
+	justify-content: center;
+	margin: 0;
+}
+
+.postprofile img.avatar {
+	border-radius: var(--pd-radius-full);
+	border: 2px solid var(--pd-outline-variant);
+	object-fit: cover;
+}
+
+.postprofile .username,
+.postprofile .username-coloured {
+	font-size: var(--pd-text-body);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.postprofile .profile-rank {
+	text-align: center;
+	color: var(--pd-text-muted);
+	font-size: var(--pd-text-xs);
+	margin: 0 0 var(--pd-space-2);
+}
+
+.postprofile dd {
+	margin: 0 0 var(--pd-space-1);
+	padding: 0;
+	color: var(--pd-text-muted);
+}
+
+.postprofile dd strong {
+	color: var(--pd-text);
+	font-weight: 600;
+}
+
+.postprofile .profile-posts,
+.postprofile .profile-joined {
+	font-variant-numeric: tabular-nums;
+}
+
+/* Post body */
+.postbody {
+	float: none;
+	width: auto;
+	margin: 0;
+	padding: var(--pd-space-4) var(--pd-space-5);
+	color: var(--pd-text);
+	line-height: 1.65;
+	min-width: 0;
+}
+
+.postbody h3 {
+	margin: 0 0 var(--pd-space-2);
+	font-size: var(--pd-text-h3);
+	font-weight: 700;
+	color: var(--pd-text);
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+.postbody h3 a {
+	color: var(--pd-text);
+	text-decoration: none;
+}
+
+.postbody h3 a:hover {
+	color: var(--pd-primary);
+}
+
+.postbody .author {
+	margin: 0 0 var(--pd-space-3);
+	padding: 0 0 var(--pd-space-3);
+	border-bottom: 1px solid var(--pd-outline-variant);
+	color: var(--pd-text-muted);
+	font-size: var(--pd-text-xs);
+}
+
+.postbody .content {
+	color: var(--pd-text);
+	font-size: var(--pd-text-body);
+	line-height: 1.65;
+	overflow-wrap: break-word;
+}
+
+/* Post action buttons (keep native prosilver icon shapes) */
+.post-buttons {
+	float: right;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--pd-space-1);
+	margin: 0;
+}
+
+.post-buttons .button-icon-only {
+	background-color: var(--pd-surface-low);
+	border-color: var(--pd-outline-variant);
+	color: var(--pd-text-muted);
+}
+
+.post-buttons .button-icon-only:hover {
+	background-color: var(--pd-surface-container);
+	border-color: var(--pd-outline);
+	color: var(--pd-text);
+}
+
+/* Quotes & code blocks inside posts */
+.postbody blockquote {
+	margin: var(--pd-space-3) 0;
+	padding: var(--pd-space-3) var(--pd-space-4);
+	background-color: var(--pd-surface-low);
+	border: none;
+	border-inline-start: 3px solid var(--pd-primary-container);
+	border-radius: 0 var(--pd-radius-sm) var(--pd-radius-sm) 0;
+	color: var(--pd-text-muted);
+	font-size: var(--pd-text-sm);
+}
+
+.postbody blockquote cite {
+	display: block;
+	margin-bottom: var(--pd-space-1);
+	color: var(--pd-text);
+	font-style: normal;
+	font-weight: 600;
+}
+
+.postbody .codebox {
+	margin: var(--pd-space-3) 0;
+	padding: var(--pd-space-3);
+	background-color: var(--pd-surface-low);
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-sm);
+}
+
+.postbody .codebox p {
+	margin: 0 0 var(--pd-space-2);
+	padding-bottom: var(--pd-space-1);
+	border-bottom: 1px solid var(--pd-outline-variant);
+	font-size: var(--pd-text-xs);
+	font-weight: 600;
+	color: var(--pd-text-muted);
+	text-transform: none;
+}
+
+.postbody .codebox code {
+	color: var(--pd-text);
+	font-size: var(--pd-text-xs);
+}
+
+/* Signature & edit notice */
+.signature {
+	margin-top: var(--pd-space-4);
+	padding-top: var(--pd-space-3);
+	border-top: 1px solid var(--pd-outline-variant);
+	color: var(--pd-text-muted);
+	font-size: var(--pd-text-xs);
+}
+
+.notice {
+	margin-top: var(--pd-space-3);
+	padding-top: var(--pd-space-2);
+	border-top: 1px solid var(--pd-outline-variant);
+	color: var(--pd-text-muted);
+	font-size: var(--pd-text-xs);
+}
+
+/* Back to top link */
+.back2top {
+	grid-column: 1 / -1;
+	padding: 0 var(--pd-space-4) var(--pd-space-2);
+	text-align: end;
+}
+
+/* Poll & Quick Reply panels */
+.panel {
+	background-color: var(--pd-surface);
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-lg);
+	padding: var(--pd-space-4);
+	margin: 0 0 var(--pd-space-4);
+	color: var(--pd-text);
+}
+
+.panel .inner {
+	background: transparent;
+	padding: 0;
+}
+
+.panel h2,
+.panel h3 {
+	margin: 0 0 var(--pd-space-3);
+	padding: 0 0 var(--pd-space-2);
+	border-bottom: 1px solid var(--pd-outline-variant);
+	color: var(--pd-text);
+	font-size: var(--pd-text-h3);
+	font-weight: 700;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+.inputbox {
+	background-color: var(--pd-surface-low);
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-sm);
+	color: var(--pd-text);
+	padding: var(--pd-space-2) var(--pd-space-3);
+	font-size: var(--pd-text-sm);
+}
+
+.inputbox:focus {
+	border-color: var(--pd-primary);
+}
+
+/* Responsive breakpoints */
+@media (max-width: 960px) {
+	.post > .inner {
+		grid-template-columns: 180px minmax(0, 1fr);
+	}
+}
+
+@media (max-width: 700px) {
+	.post > .inner {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.postprofile {
+		border-inline-end: none;
+		border-bottom: 1px solid var(--pd-outline-variant);
+		padding: var(--pd-space-3) var(--pd-space-4);
+	}
+
+	.postprofile dt {
+		flex-direction: row;
+		text-align: start;
+		margin-bottom: 0;
+	}
+
+	.postprofile img.avatar {
+		width: 40px;
+		height: 40px;
+	}
+
+	.postprofile .profile-rank,
+	.postprofile dd.profile-posts,
+	.postprofile dd.profile-joined {
+		display: none;
+	}
+
+	.postbody {
+		padding: var(--pd-space-3) var(--pd-space-4);
+	}
+
+	.post-buttons {
+		float: none;
+		margin-bottom: var(--pd-space-2);
+	}
+}
