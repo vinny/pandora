@@ -1,0 +1,288 @@
+/* Pandora header & app shell */
+
+.wrap {
+	max-width: var(--pd-container-max);
+	margin: 0 auto;
+	padding: 0 var(--pd-space-6);
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	box-sizing: border-box;
+}
+
+#page-header {
+	position: sticky;
+	top: 0;
+	z-index: 30;
+	margin: 0 calc(var(--pd-space-6) * -1) var(--pd-space-5);
+	padding: 0 var(--pd-space-6);
+	background-color: var(--pd-surface-low);
+	border-bottom: 1px solid var(--pd-outline-variant);
+}
+
+@supports (backdrop-filter: blur(12px)) {
+	#page-header {
+		background-color: color-mix(in srgb, var(--pd-surface-low) 88%, transparent);
+		backdrop-filter: blur(12px);
+	}
+}
+
+.headerbar {
+	background: transparent;
+	color: var(--pd-text);
+	margin: 0;
+	padding: 0;
+	border-radius: 0;
+}
+
+.headerbar > .inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--pd-space-4);
+	padding: var(--pd-space-3) 0;
+}
+
+/* Brand / site description */
+.site-description {
+	display: flex;
+	align-items: center;
+	gap: var(--pd-space-3);
+	width: auto;
+	float: none;
+	min-width: 0;
+}
+
+.c-hero {
+	display: flex;
+	align-items: center;
+	gap: var(--pd-space-3);
+	padding: 0;
+	margin: 0;
+}
+
+.c-hero-logo {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	flex-shrink: 0;
+}
+
+.c-hero-logo-img {
+	width: auto;
+	height: 36px;
+}
+
+.c-hero-heading {
+	margin: 0;
+	font-size: var(--pd-text-h3);
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--pd-text);
+	overflow-wrap: break-word;
+	min-width: 0;
+}
+
+.c-hero-lead {
+	margin: 0;
+	font-size: var(--pd-text-xs);
+	font-weight: 400;
+	color: var(--pd-text-muted);
+}
+
+/* Search box pill */
+.search-header {
+	float: none;
+	margin: 0;
+	box-shadow: none;
+	flex-shrink: 0;
+}
+
+.search-header fieldset {
+	display: flex;
+	align-items: center;
+	gap: var(--pd-space-1);
+	background-color: var(--pd-surface);
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-full);
+	padding: var(--pd-space-1) var(--pd-space-2);
+}
+
+.search-header .inputbox.search {
+	background: transparent;
+	border: none;
+	color: var(--pd-text);
+	font-size: var(--pd-text-sm);
+	padding: var(--pd-space-1) var(--pd-space-2);
+	width: 180px;
+}
+
+.search-header .inputbox.search::placeholder {
+	color: var(--pd-text-muted);
+}
+
+.search-header .button-search,
+.search-header .button-search-end {
+	background: transparent;
+	border: none;
+	color: var(--pd-text-muted);
+	padding: var(--pd-space-1);
+	border-radius: var(--pd-radius-full);
+	cursor: pointer;
+	transition: color var(--pd-duration-fast) var(--pd-ease-fast),
+		background-color var(--pd-duration-fast) var(--pd-ease-fast);
+}
+
+.search-header .button-search:hover,
+.search-header .button-search-end:hover {
+	color: var(--pd-text);
+	background-color: var(--pd-surface-container);
+}
+
+/* Navbar inside header */
+.navbar {
+	background: transparent;
+	padding: var(--pd-space-2) 0;
+	margin: 0;
+	border-bottom: 1px solid var(--pd-outline-variant);
+	border-radius: 0;
+}
+
+ul.nav-main {
+	display: flex;
+	align-items: center;
+	gap: var(--pd-space-2);
+	margin: 0;
+	padding: 0;
+	border: none;
+}
+
+ul.nav-main > li {
+	float: none;
+	margin: 0;
+	padding: 0;
+	line-height: 1.4;
+}
+
+ul.nav-main > li.rightside {
+	float: none;
+}
+
+ul.nav-main > li.rightside:first-of-type {
+	margin-inline-start: auto;
+}
+
+ul.nav-main > li > a,
+ul.nav-main .header-avatar {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--pd-space-2);
+	padding: var(--pd-space-2) var(--pd-space-3);
+	border-radius: var(--pd-radius-full);
+	color: var(--pd-text-muted);
+	font-size: var(--pd-text-sm);
+	font-weight: 600;
+	text-decoration: none;
+	transition: color var(--pd-duration-fast) var(--pd-ease-fast),
+		background-color var(--pd-duration-fast) var(--pd-ease-fast);
+}
+
+ul.nav-main > li > a:hover,
+ul.nav-main .header-avatar:hover {
+	color: var(--pd-text);
+	background-color: var(--pd-surface-container);
+	text-decoration: none;
+}
+
+/* Notification & PM badge */
+ul.nav-main .badge {
+	background-color: var(--pd-primary-container);
+	color: var(--pd-on-primary-container);
+	font-size: var(--pd-text-xs);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	border-radius: var(--pd-radius-full);
+	padding: 1px 6px;
+}
+
+/* Theme toggle button */
+.pandora-theme-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-full);
+	background-color: var(--pd-surface);
+	color: var(--pd-text-muted);
+	cursor: pointer;
+	transition: color var(--pd-duration-fast) var(--pd-ease-fast),
+		background-color var(--pd-duration-fast) var(--pd-ease-fast),
+		border-color var(--pd-duration-fast) var(--pd-ease-fast);
+}
+
+.pandora-theme-toggle:hover {
+	color: var(--pd-text);
+	background-color: var(--pd-surface-container);
+	border-color: var(--pd-outline);
+}
+
+.pandora-theme-toggle .pandora-icon-sun {
+	display: none;
+}
+
+[data-theme="dark"] .pandora-theme-toggle .pandora-icon-moon {
+	display: none;
+}
+
+[data-theme="dark"] .pandora-theme-toggle .pandora-icon-sun {
+	display: inline-flex;
+}
+
+/* Avatar in header */
+.header-avatar img.avatar {
+	width: 28px;
+	height: 28px;
+	border-radius: var(--pd-radius-full);
+	object-fit: cover;
+}
+
+/* Dropdowns */
+.dropdown .dropdown-contents {
+	background-color: var(--pd-surface);
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-md);
+	color: var(--pd-text);
+}
+
+.dropdown li {
+	border-top-color: var(--pd-outline-variant);
+}
+
+.dropdown li a {
+	color: var(--pd-text);
+}
+
+.dropdown li a:hover {
+	background-color: var(--pd-surface-container);
+}
+
+/* Breadcrumbs bar */
+.nav-breadcrumbs {
+	margin: 0 0 var(--pd-space-4);
+	padding: var(--pd-space-2) 0;
+	border: none;
+	background: transparent;
+}
+
+.nav-breadcrumbs .crumb a {
+	color: var(--pd-text-muted);
+	font-size: var(--pd-text-sm);
+}
+
+.nav-breadcrumbs .crumb a:hover {
+	color: var(--pd-primary);
+}
