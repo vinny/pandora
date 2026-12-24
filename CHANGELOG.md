@@ -14,12 +14,15 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - `theme/pandora-viewforum.css` for topic lists, action bars, search pill, pagination, announcements, and mobile-safe display options dropdown.
 - `theme/pandora-viewtopic.css` for single-surface post cards, author sidebar, quotes, code boxes, quick reply panels, and responsive mobile headers.
 - `theme/pandora-responsive.css` for small mobile polish and basic RTL (`body.rtl`) compatibility.
+- `theme/pandora-cp.css` for UCP and MCP tabs, sidebar navigation, forms, lists, and tables.
+- `theme/print.css` importing `../../prosilver/theme/print.css`.
 - `README.md` with installation, configuration, and structure documentation.
 
 ### Changed
 - Updated `composer.json` with Pandora metadata (`1.0.0`) and `parent-style: prosilver`.
 - Updated `theme/stylesheet.css` to import `../../prosilver/theme/stylesheet.css` followed by Pandora's modular CSS files.
 - Updated `template/overall_header.html`, `template/navbar_header.html`, `template/navbar_footer.html`, `template/overall_footer.html`, `template/forumlist_body.html`, and `template/index_body.html` with minimal overrides while keeping phpBB 4 template events intact.
+- Adjusted header PM and notification badge size and offset in `theme/pandora-header.css` so icons stay clearly visible.
 
 ### Removed
 - Removed unmodified inherited `prosilver` files so Pandora cleanly relies on parent-style inheritance.
