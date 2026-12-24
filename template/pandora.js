@@ -71,9 +71,26 @@
 		});
 	}
 
+	function initStickyNavbar() {
+		const navbar = document.querySelector('.navbar');
+		const header = document.getElementById('page-header');
+		if (!navbar || !header || !('IntersectionObserver' in window)) {
+			return;
+		}
+
+		const observer = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				navbar.classList.toggle('is-scrolled', !entry.isIntersecting);
+			});
+		}, { threshold: 0 });
+
+		observer.observe(header);
+	}
+
 	function init() {
 		initThemeToggle();
 		initLayoutSwitcher();
+		initStickyNavbar();
 	}
 
 	if (document.readyState === 'loading') {
