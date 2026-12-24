@@ -300,6 +300,16 @@
 	z-index: 20;
 }
 
+.contact-icons a {
+	border-color: var(--pd-outline-variant);
+	color: var(--pd-primary);
+}
+
+.contact-icons a:hover {
+	background-color: var(--pd-surface-container);
+	color: var(--pd-text);
+}
+
 /* Poll & Quick Reply panels */
 .panel {
 	background-color: var(--pd-surface);
