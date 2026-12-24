@@ -214,8 +214,6 @@
 }
 
 .postbody blockquote cite {
-	display: block;
-	margin-bottom: var(--pd-space-1);
 	color: var(--pd-text);
 	font-style: normal;
 	font-weight: 600;
