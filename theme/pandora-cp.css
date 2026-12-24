@@ -31,9 +31,11 @@
 }
 
 #tabs .tab,
-#minitabs .tab {
+#minitabs .tab,
+.sub-panels .tab {
 	float: none;
 	margin: 0;
+	flex-shrink: 0;
 }
 
 #tabs .tab > a,
@@ -45,6 +47,8 @@
 	max-width: none;
 	overflow: visible;
 	white-space: nowrap;
+	margin: 0;
+	box-sizing: border-box;
 	padding: var(--pd-space-2) var(--pd-space-4);
 	background-color: var(--pd-surface-low);
 	background-image: none;
@@ -62,7 +66,8 @@
 }
 
 #tabs .tab > a:hover,
-#minitabs .tab > a:hover {
+#minitabs .tab > a:hover,
+.sub-panels .tab > a:hover {
 	color: var(--pd-text);
 	background-color: var(--pd-surface-container);
 	border-color: var(--pd-outline);
@@ -72,7 +77,11 @@
 #tabs .activetab > a,
 #tabs .activetab > a:hover,
 #minitabs .activetab > a,
-#minitabs .activetab > a:hover {
+#minitabs .activetab > a:hover,
+.sub-panels .activetab > a,
+.sub-panels .activetab > a:hover {
+	margin: 0;
+	padding: var(--pd-space-2) var(--pd-space-4);
 	background-color: var(--pd-primary-container);
 	border-color: var(--pd-primary-container);
 	color: var(--pd-on-primary-container);
@@ -410,14 +419,14 @@ table.table1 tbody td {
 
 .file-list-container table.table1 tbody tr,
 #file-list-container table.table1 tbody tr,
-table.table1.zebra-list tbody tr:nth-child(odd),
-#file-list-container table.table1.zebra-list tbody tr:nth-child(odd) {
+table.table1.zebra-list tbody tr:nth-child(odd) td,
+#file-list-container table.table1.zebra-list tbody tr:nth-child(odd) td {
 	background-color: var(--pd-surface);
 	border-bottom: 1px solid var(--pd-outline-variant);
 }
 
-table.table1.zebra-list tbody tr:nth-child(even),
-#file-list-container table.table1.zebra-list tbody tr:nth-child(even) {
+table.table1.zebra-list tbody tr:nth-child(even) td,
+#file-list-container table.table1.zebra-list tbody tr:nth-child(even) td {
 	background-color: var(--pd-surface-low);
 	border-bottom: 1px solid var(--pd-outline-variant);
 }
