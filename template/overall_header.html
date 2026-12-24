@@ -1,5 +1,6 @@
+{% import 'pandora_config.html' as pandora_cfg -%}
 <!DOCTYPE html>
-<html dir="{S_CONTENT_DIRECTION}" lang="{S_USER_LANG}">
+<html dir="{S_CONTENT_DIRECTION}" lang="{S_USER_LANG}" {{ pandora_cfg.html_attrs() }}>
 <head>
 <meta charset="utf-8" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -26,28 +27,27 @@
 <!-- ENDIF -->
 
 <!--
-	phpBB style name: prosilver
+	phpBB style name: Pandora
 	Based on style:   prosilver (this is the default phpBB style)
-	Original author:  Tom Beddard ( http://www.subBlue.com/ )
-	Modified by:
 -->
 
-<!-- IF S_ALLOW_CDN -->
 <script>
-	WebFontConfig = {
-		google: {
-			families: ['Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i&subset=cyrillic,cyrillic-ext,greek,greek-ext,latin-ext,vietnamese']
-		}
-	};
-
-	(function(d) {
-		var wf = d.createElement('script'), s = d.scripts[0];
-		wf.src = 'https://cdn.jsdelivr.net/npm/webfontloader@1.6.28/webfontloader.min.js';
-		wf.async = true;
-		s.parentNode.insertBefore(wf, s);
-	})(document);
+	(function () {
+		var root = document.documentElement;
+		try {
+			var savedTheme = window.localStorage.getItem('pandora-theme');
+			if (savedTheme === 'light' || savedTheme === 'dark') {
+				root.dataset.theme = savedTheme;
+			} else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+				root.dataset.theme = 'dark';
+			}
+			var savedLayout = window.localStorage.getItem('pandora-layout');
+			if (savedLayout === 'classic' || savedLayout === 'cards-full' || savedLayout === 'cards-sidebar') {
+				root.dataset.pandoraLayout = savedLayout;
+			}
+		} catch (e) {}
+	})();
 </script>
-<!-- ENDIF -->
 <link href="{T_FONT_AWESOME_LINK}" rel="stylesheet">
 <link href="{T_STYLESHEET_LINK}" rel="stylesheet">
 <link href="{T_STYLESHEET_LANG_LINK}" rel="stylesheet">
