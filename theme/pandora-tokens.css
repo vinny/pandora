@@ -1,0 +1,152 @@
+/* Pandora for phpBB 4 | parent: prosilver | light default + dark mode | Stitch Paintball Cenario v2 | Hallmark floor */
+/* Critique: no literal colors or fonts outside this file; no transition:all; no tracked-caps labels; no card-in-card nesting */
+
+:root {
+	/* Brand & semantic accents */
+	--pd-accent: #F07827;
+	--pd-olive: #75805A;
+	--pd-success: #16A34A;
+	--pd-warning: #D97706;
+
+	/* Light theme (default) */
+	--pd-bg: #F9F9FD;
+	--pd-on-bg: #1A1C1F;
+	--pd-surface: #FFFFFF;
+	--pd-surface-low: #F3F3F7;
+	--pd-surface-container: #EDEDF2;
+	--pd-surface-high: #E8E8EC;
+	--pd-surface-highest: #E2E2E6;
+	--pd-text: #1A1C1F;
+	--pd-text-muted: #45474A;
+	--pd-outline: #76777B;
+	--pd-outline-variant: #C6C6CA;
+
+	--pd-primary: #9C4500;
+	--pd-on-primary: #FFFFFF;
+	--pd-primary-container: #F07827;
+	--pd-on-primary-container: #331200;
+
+	--pd-secondary: #58623F;
+	--pd-on-secondary: #FFFFFF;
+	--pd-secondary-container: #D9E5B8;
+	--pd-on-secondary-container: #2A3415;
+
+	--pd-tertiary: #006590;
+	--pd-on-tertiary: #FFFFFF;
+	--pd-tertiary-container: #00A3E7;
+	--pd-on-tertiary-container: #00354F;
+
+	--pd-error: #BA1A1A;
+	--pd-on-error: #FFFFFF;
+	--pd-error-container: #FFDAD6;
+	--pd-on-error-container: #93000A;
+
+	/* Typography (system stack, zero external requests) */
+	--pd-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+	--pd-text-display: 1.75rem;
+	--pd-text-h1: 1.5rem;
+	--pd-text-h2: 1.25rem;
+	--pd-text-h3: 1.0625rem;
+	--pd-text-body: 0.9375rem;
+	--pd-text-sm: 0.8125rem;
+	--pd-text-xs: 0.75rem;
+
+	/* Layout & spacing (4px / 8px scale) */
+	--pd-container-max: 1280px;
+	--pd-space-1: 4px;
+	--pd-space-2: 8px;
+	--pd-space-3: 12px;
+	--pd-space-4: 16px;
+	--pd-space-5: 20px;
+	--pd-space-6: 24px;
+	--pd-space-8: 32px;
+	--pd-space-10: 40px;
+
+	/* Radii (one radius per nesting level) */
+	--pd-radius-sm: 6px;
+	--pd-radius-md: 10px;
+	--pd-radius-lg: 14px;
+	--pd-radius-full: 9999px;
+
+	/* Motion */
+	--pd-duration-fast: 120ms;
+	--pd-duration-panel: 220ms;
+	--pd-ease-fast: ease-out;
+	--pd-ease-panel: cubic-bezier(0.2, 0, 0, 1);
+
+	/* Focus */
+	--pd-focus-ring: 2px solid var(--pd-primary);
+	--pd-focus-offset: 2px;
+
+	color-scheme: light;
+}
+
+[data-theme="dark"] {
+	--pd-bg: #111316;
+	--pd-on-bg: #F3F4F5;
+	--pd-surface: #17191C;
+	--pd-surface-low: #1D2024;
+	--pd-surface-container: #25292E;
+	--pd-surface-high: #2E3339;
+	--pd-surface-highest: #383E45;
+	--pd-text: #F3F4F5;
+	--pd-text-muted: #AEB4BB;
+	--pd-outline: #76777B;
+	--pd-outline-variant: #383E45;
+
+	--pd-primary: #FFB68E;
+	--pd-on-primary: #542200;
+	--pd-primary-container: #F07827;
+	--pd-on-primary-container: #17191C;
+
+	--pd-secondary: #C0CCA0;
+	--pd-on-secondary: #2A3415;
+	--pd-secondary-container: #414B29;
+	--pd-on-secondary-container: #DCE8BB;
+
+	--pd-tertiary: #89CEFF;
+	--pd-on-tertiary: #00344D;
+	--pd-tertiary-container: #00A3E7;
+	--pd-on-tertiary-container: #00354F;
+
+	--pd-error: #FFB4AB;
+	--pd-on-error: #690005;
+	--pd-error-container: #93000A;
+	--pd-on-error-container: #FFDAD6;
+
+	--pd-success: #4ADE80;
+	--pd-warning: #FBBF24;
+
+	color-scheme: dark;
+}
+
+/* Global safe baseline */
+html,
+body {
+	overflow-x: clip;
+	background-color: var(--pd-bg);
+	color: var(--pd-text);
+	font-family: var(--pd-font-sans);
+	font-size: var(--pd-text-body);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+	outline: var(--pd-focus-ring);
+	outline-offset: var(--pd-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
