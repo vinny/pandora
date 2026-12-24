@@ -1,3 +1,4 @@
+{% import 'pandora_config.html' as pandora_cfg -%}
 		<!-- EVENT overall_footer_content_after -->
 	</div>
 
@@ -48,13 +49,22 @@
 			</div>
 
 			<div class="pandora-footer-utils">
-				{% EVENT overall_footer_timezone_before %}
-				<span class="pandora-footer-timezone">{{ S_TIMEZONE }}</span>
-				{% EVENT overall_footer_timezone_after %}
 				{% if not S_IS_BOT %}
 					<a class="footer-link pandora-footer-cookies" href="{{ U_DELETE_COOKIES }}" data-ajax="true" data-refresh="true" role="menuitem">
 						{{ Icon('font', 'trash', lang('DELETE_COOKIES'), false) }}
 					</a>
+				{% endif %}
+				{% EVENT overall_footer_timezone_before %}
+				<span class="pandora-footer-timezone">
+					{{ Icon('font', 'clock', '', true) }}
+					<span>{{ S_TIMEZONE }}</span>
+				</span>
+				{% EVENT overall_footer_timezone_after %}
+				{% if pandora_cfg.show_theme_toggle() == '1' %}
+					<button type="button" class="pandora-theme-toggle" data-pandora-theme-toggle aria-pressed="false" aria-label="Toggle color theme" title="Toggle color theme">
+						<span class="pandora-icon-moon">{{ Icon('font', 'moon', '', true) }}</span>
+						<span class="pandora-icon-sun">{{ Icon('font', 'sun', '', true) }}</span>
+					</button>
 				{% endif %}
 			</div>
 		</div>
