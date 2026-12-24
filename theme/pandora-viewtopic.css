@@ -43,6 +43,23 @@
 	margin: 0;
 }
 
+/* Search results post cards (override prosilver 22% / 76% widths) */
+.search .postprofile {
+	width: auto;
+	float: none;
+	margin: 0;
+}
+
+.search .postbody {
+	width: auto;
+	float: none;
+	margin: 0;
+}
+
+.search .searchresults {
+	color: var(--pd-primary);
+}
+
 /* Author sidebar */
 .postprofile {
 	grid-column: 1;
