@@ -5,10 +5,9 @@ A clean, modern child style for **phpBB 4** inheriting from `prosilver`.
 ## Features
 
 - **Light & dark mode** driven by CSS custom properties (`theme/pandora-tokens.css`), with user toggle in the footer saved to `localStorage` and respecting `prefers-color-scheme` on first visit.
-- **3 switchable forum index layouts**:
-  - `classic` (default): single-surface category blocks with flat rows and tabular counts.
-  - `cards-full`: 2-column grid of standalone forum cards.
-  - `cards-sidebar`: 2-column forum cards paired with phpBB's online, birthday, and statistics blocks in a right sidebar.
+- **2 switchable forum index layouts**:
+  - `cards-full` (default, **Default**): 2-column grid of standalone forum cards.
+  - `cards-sidebar` (**+ Sidebar**): 2-column forum cards paired with phpBB's online, birthday, and statistics blocks in a right sidebar.
 - **Admin defaults via Twig macros** in `template/pandora_config.html` (default layout, default theme, and toggle visibility).
 - **Zero external font requests** (uses a modern system font stack).
 - **Minimal template overrides** — inherits unmodified templates, assets, and icons directly from `prosilver` while preserving phpBB 4 template events for extension compatibility.
@@ -29,7 +28,7 @@ A clean, modern child style for **phpBB 4** inheriting from `prosilver`.
 
 Edit `template/pandora_config.html` to change the defaults:
 
-- `default_layout()` — `'classic'`, `'cards-full'`, or `'cards-sidebar'`
+- `default_layout()` — `'cards-full'` or `'cards-sidebar'`
 - `default_theme()` — `'light'` or `'dark'`
 - `show_theme_toggle()` — `'1'` to show, `'0'` to hide
 - `show_layout_switcher()` — `'1'` to show, `'0'` to hide
