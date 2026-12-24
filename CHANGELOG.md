@@ -9,4 +9,4 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - Added `CHANGELOG.md` to track style updates.
 
 ### Changed
-- Updated `composer.json` with Pandora style metadata (`1.0.0`).
+- Updated `composer.json` with Pandora style metadata (`1.0.0`) and set `prosilver` as parent style.
