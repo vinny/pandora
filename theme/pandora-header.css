@@ -133,23 +133,24 @@ ul.nav-main > li > a.pandora-icon-btn:hover,
 /* Corner badge for PM & notifications */
 ul.nav-main .pandora-has-badge .badge {
 	position: absolute;
-	top: -4px;
-	inset-inline-end: -4px;
-	min-width: 18px;
-	height: 18px;
-	padding: 0 5px;
+	top: -6px;
+	inset-inline-end: -6px;
+	min-width: 16px;
+	height: 16px;
+	padding: 0 4px;
 	margin: 0;
+	box-sizing: border-box;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	background-color: var(--pd-primary-container);
 	color: var(--pd-on-primary-container);
-	font-size: 0.6875rem;
+	font-size: 0.625rem;
 	font-weight: 700;
 	font-variant-numeric: tabular-nums;
 	line-height: 1;
 	border-radius: var(--pd-radius-full);
-	border: 2px solid var(--pd-surface-low);
+	border: 1.5px solid var(--pd-surface-low);
 }
 
 /* Guest Login / Register buttons */
