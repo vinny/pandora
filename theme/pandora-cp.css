@@ -102,7 +102,7 @@
 	min-width: 0;
 }
 
-.panel.bg3 > .inner > div {
+.panel.bg3 > .inner > div:has(> #cp-menu) {
 	display: grid;
 	grid-template-columns: 240px minmax(0, 1fr);
 	gap: var(--pd-space-5);
@@ -398,11 +398,38 @@ table.table1 tbody td {
 #file-list-container table.table1 {
 	width: 100%;
 	table-layout: auto;
+	background-color: var(--pd-surface);
 }
 
 .file-list-container table.table1 thead th,
 #file-list-container table.table1 thead th {
+	background-color: var(--pd-surface-high);
+	color: var(--pd-text);
 	white-space: nowrap;
+}
+
+.file-list-container table.table1 tbody tr,
+#file-list-container table.table1 tbody tr {
+	background-color: var(--pd-surface);
+	border-bottom: 1px solid var(--pd-outline-variant);
+}
+
+.file-list-container table.table1 tbody td,
+#file-list-container table.table1 tbody td {
+	color: var(--pd-text);
+	vertical-align: middle;
+}
+
+.file-list-container .attach-controls {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--pd-space-2);
+	float: right;
+}
+
+.file-list-container .file-name a {
+	color: var(--pd-primary);
 }
 
 .file-progress-bar {
@@ -411,7 +438,7 @@ table.table1 tbody td {
 
 /* Responsive stacking */
 @media (max-width: 900px) {
-	.panel.bg3 > .inner > div {
+	.panel.bg3 > .inner > div:has(> #cp-menu) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
