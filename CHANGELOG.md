@@ -16,6 +16,7 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - `theme/pandora-viewtopic.css` for single-surface post cards, author sidebar, quotes, code boxes, quick reply panels, and responsive mobile headers.
 - `theme/pandora-responsive.css` for small mobile polish and basic RTL (`body.rtl`) compatibility.
 - `theme/pandora-cp.css` for UCP and MCP tabs, sidebar navigation, forms, lists, and tables.
+- `theme/pandora-posting.css` styling subject input, BBCode toolbar, message textarea, and the 2-column options panel grid.
 - `theme/print.css` importing `../../prosilver/theme/print.css`.
 - `theme/plupload.css` importing `../../prosilver/theme/plupload.css` so attachment status icons resolve cleanly.
 - `table.zebra-list` cell overrides (`td`) and tab `margin`/`flex-shrink` fixes so attachment rows and tabs display cleanly without clipping.
