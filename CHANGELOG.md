@@ -18,6 +18,7 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - `theme/pandora-cp.css` for UCP and MCP tabs, sidebar navigation, forms, lists, and tables.
 - `theme/print.css` importing `../../prosilver/theme/print.css`.
 - `theme/plupload.css` importing `../../prosilver/theme/plupload.css` so attachment status icons resolve cleanly.
+- `table.zebra-list` cell overrides (`td`) and tab `margin`/`flex-shrink` fixes so attachment rows and tabs display cleanly without clipping.
 - `README.md` with installation, configuration, and structure documentation.
 
 ### Changed
