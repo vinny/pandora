@@ -246,6 +246,11 @@ ul.topiclist.forums .forum-mods {
 	line-height: 1.45;
 }
 
+ul.topiclist.forums .forum-subs strong,
+ul.topiclist.forums .forum-mods strong {
+	color: var(--pd-text);
+}
+
 ul.topiclist.forums .forum-subs a.subforum {
 	color: var(--pd-text-muted);
 }
