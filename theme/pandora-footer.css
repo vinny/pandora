@@ -151,6 +151,12 @@
 	color: var(--pd-text-muted);
 }
 
+.pandora-footer-timezone {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--pd-space-1);
+}
+
 .pandora-footer-cookies:hover {
 	color: var(--pd-primary);
 }
