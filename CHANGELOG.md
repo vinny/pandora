@@ -1,12 +1,12 @@
 # Changelog
 
-Todas as mudanças relevantes do estilo **Pandora** para phpBB 4 serão registradas aqui.
+All notable changes to the **Pandora** style for phpBB 4 will be documented in this file.
 
 ## [1.0.0] - 2026-12-24
 
-### Adicionado
-- Repositório Git inicializado com a base do `prosilver` do phpBB 4.
-- `CHANGELOG.md` para documentar a evolução do estilo.
+### Added
+- Initialized Git repository with the phpBB 4 `prosilver` base.
+- Added `CHANGELOG.md` to track style updates.
 
-### Alterado
-- `composer.json` atualizado com a identificação técnica do estilo Pandora (`1.0.0`).
+### Changed
+- Updated `composer.json` with Pandora style metadata (`1.0.0`).
