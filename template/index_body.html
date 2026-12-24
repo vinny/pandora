@@ -1,4 +1,18 @@
+{% import 'pandora_config.html' as pandora_cfg -%}
 <!-- INCLUDE overall_header.html -->
+
+{% if pandora_cfg.show_layout_switcher() == '1' %}
+	<div class="pandora-layout-bar">
+		<div class="pandora-layout-switcher" role="group" aria-label="Forum layout">
+			<button type="button" class="pandora-layout-btn" data-pandora-set-layout="classic" aria-pressed="true">Classic</button>
+			<button type="button" class="pandora-layout-btn" data-pandora-set-layout="cards-full" aria-pressed="false">Cards</button>
+			<button type="button" class="pandora-layout-btn" data-pandora-set-layout="cards-sidebar" aria-pressed="false">Cards + Sidebar</button>
+		</div>
+	</div>
+{% endif %}
+
+<div class="pandora-index-grid">
+<div class="pandora-index-main">
 
 <!-- EVENT index_body_markforums_before -->
 <!-- EVENT index_body_markforums_after -->
@@ -28,6 +42,9 @@
 <!-- ENDIF -->
 
 <!-- EVENT index_body_stat_blocks_before -->
+
+</div>
+<aside class="pandora-index-sidebar">
 
 <!-- IF S_DISPLAY_ONLINE_LIST -->
 	<div class="stat-block online-list">
@@ -83,5 +100,8 @@
 <!-- ENDIF -->
 
 <!-- EVENT index_body_stat_blocks_after -->
+
+</aside>
+</div>
 
 <!-- INCLUDE overall_footer.html -->
