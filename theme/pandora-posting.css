@@ -1,0 +1,132 @@
+/* Pandora posting editor (subject, BBCode toolbar, message box, and options panel) */
+
+/* Subject field */
+#subject {
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	padding: var(--pd-space-2) var(--pd-space-3);
+	background-color: var(--pd-surface-low);
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-sm);
+	color: var(--pd-text);
+	font-size: var(--pd-text-body);
+	font-weight: 500;
+	transition: border-color var(--pd-duration-fast) var(--pd-ease-fast);
+}
+
+#subject:focus {
+	border-color: var(--pd-primary);
+}
+
+/* BBCode toolbar strip */
+#format-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--pd-space-1);
+	margin: var(--pd-space-3) 0 var(--pd-space-2);
+	padding: var(--pd-space-2);
+	background-color: var(--pd-surface-low);
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-md);
+}
+
+#format-buttons .button,
+#format-buttons .bbcode-colour,
+#format-buttons input[type="button"] {
+	min-height: 30px;
+	padding: 4px var(--pd-space-2);
+	background-color: var(--pd-surface);
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-sm);
+	color: var(--pd-text);
+	font-size: var(--pd-text-xs);
+	font-weight: 600;
+	text-transform: none;
+	letter-spacing: 0;
+	box-shadow: none;
+	text-shadow: none;
+	transition: border-color var(--pd-duration-fast) var(--pd-ease-fast),
+		background-color var(--pd-duration-fast) var(--pd-ease-fast),
+		color var(--pd-duration-fast) var(--pd-ease-fast);
+}
+
+#format-buttons .button:hover,
+#format-buttons input[type="button"]:hover {
+	background-color: var(--pd-surface-container);
+	border-color: var(--pd-primary);
+	color: var(--pd-text);
+}
+
+#format-buttons select {
+	min-height: 30px;
+	padding: 4px var(--pd-space-2);
+	background-color: var(--pd-surface);
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-sm);
+	color: var(--pd-text);
+	font-size: var(--pd-text-xs);
+}
+
+/* Message textarea */
+#message-box {
+	width: 80%;
+	min-width: 0;
+}
+
+#message-box textarea,
+#message {
+	width: 100%;
+	min-height: 260px;
+	box-sizing: border-box;
+	padding: var(--pd-space-3) var(--pd-space-4);
+	background-color: var(--pd-surface-low);
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-md);
+	color: var(--pd-text);
+	font-size: var(--pd-text-body);
+	line-height: 1.6;
+	resize: vertical;
+	transition: border-color var(--pd-duration-fast) var(--pd-ease-fast);
+}
+
+#message-box textarea:focus,
+#message:focus {
+	border-color: var(--pd-primary);
+}
+
+/* Options panel: clean 2-column checkbox grid */
+#options-panel .fields1 {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--pd-space-2) var(--pd-space-5);
+	padding: var(--pd-space-2) 0;
+}
+
+#options-panel .fields1 > div > label {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--pd-space-2);
+	color: var(--pd-text);
+	font-size: var(--pd-text-sm);
+	cursor: pointer;
+	min-width: 0;
+}
+
+#options-panel .fields1 > hr,
+#options-panel .fields1 > dl {
+	grid-column: 1 / -1;
+	padding: var(--pd-space-2) 0;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+	#message-box {
+		width: 100%;
+	}
+
+	#options-panel .fields1 {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
