@@ -1,21 +1,21 @@
 {#
 	Pandora style configuration
-	Change these values to adjust defaults for your board.
+	Edit the macro return values below to adjust defaults for your board.
 #}
 
 {# Default forum index layout: 'classic', 'cards-full', or 'cards-sidebar' #}
-{% set PANDORA_DEFAULT_LAYOUT = 'classic' %}
+{% macro default_layout() -%}classic{%- endmacro %}
 
 {# Default color mode: 'light' or 'dark' #}
-{% set PANDORA_DEFAULT_THEME = 'light' %}
+{% macro default_theme() -%}light{%- endmacro %}
 
-{# Allow users to toggle light/dark mode #}
-{% set PANDORA_SHOW_THEME_TOGGLE = true %}
+{# Allow users to toggle light/dark mode: '1' (enabled) or '0' (disabled) #}
+{% macro show_theme_toggle() -%}1{%- endmacro %}
 
-{# Allow users to switch forum index layout #}
-{% set PANDORA_SHOW_LAYOUT_SWITCHER = true %}
+{# Allow users to switch forum index layout: '1' (enabled) or '0' (disabled) #}
+{% macro show_layout_switcher() -%}1{%- endmacro %}
 
 {# Helper macro to expose Pandora defaults on the <html> element #}
-{% macro html_attrs(layout, theme) -%}
-	data-pandora-layout="{{ layout|default('classic') }}" data-theme="{{ theme|default('light') }}"
+{% macro html_attrs() -%}
+	data-pandora-layout="{{ _self.default_layout() }}" data-theme="{{ _self.default_theme() }}"
 {%- endmacro %}
