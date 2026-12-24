@@ -91,9 +91,12 @@
 <!-- IF NEWEST_USER -->
 	<div class="stat-block statistics">
 		<h3>{L_STATISTICS}</h3>
-		<p>
+		<p class="pandora-stats-tiles">
 			<!-- EVENT index_body_block_stats_prepend -->
-			{TOTAL_POSTS} &bull; {TOTAL_TOPICS} &bull; {TOTAL_USERS} &bull; {NEWEST_USER}
+			<span class="pandora-stat-tile">{TOTAL_POSTS}</span>
+			<span class="pandora-stat-tile">{TOTAL_TOPICS}</span>
+			<span class="pandora-stat-tile">{TOTAL_USERS}</span>
+			<span class="pandora-stat-tile pandora-stat-tile-user">{NEWEST_USER}</span>
 			<!-- EVENT index_body_block_stats_append -->
 		</p>
 	</div>
