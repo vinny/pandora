@@ -10,16 +10,22 @@
 	box-sizing: border-box;
 }
 
-/* Sticky top navbar (aligned with body width, rounded top corners) */
+/* Sticky top navbar (flush at top, lateral borders, rounds bottom when scrolled) */
 #wrap > .navbar {
 	position: sticky;
 	top: 0;
 	z-index: 40;
-	margin: var(--pd-space-3) 0 0;
+	margin: 0;
 	padding: var(--pd-space-2) var(--pd-space-4);
 	background-color: var(--pd-surface-low);
 	border: 1px solid var(--pd-outline-variant);
-	border-radius: var(--pd-radius-lg) var(--pd-radius-lg) 0 0;
+	border-top: none;
+	border-radius: 0;
+	transition: border-radius var(--pd-duration-fast) var(--pd-ease-fast);
+}
+
+#wrap > .navbar.is-scrolled {
+	border-radius: 0 0 var(--pd-radius-lg) var(--pd-radius-lg);
 }
 
 @supports (backdrop-filter: blur(12px)) {
@@ -487,7 +493,7 @@ ul.nav-breadcrumbs.navlinks {
 	}
 
 	#wrap > .navbar {
-		margin: var(--pd-space-2) 0 0;
+		margin: 0;
 		padding: var(--pd-space-2) var(--pd-space-3);
 	}
 
