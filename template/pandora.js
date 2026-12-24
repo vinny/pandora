@@ -72,7 +72,7 @@
 	}
 
 	function initStickyNavbar() {
-		const navbar = document.querySelector('.navbar');
+		const navbar = document.querySelector('#wrap > .navbar');
 		const header = document.getElementById('page-header');
 		if (!navbar || !header || !('IntersectionObserver' in window)) {
 			return;
