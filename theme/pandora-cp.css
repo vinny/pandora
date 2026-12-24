@@ -37,9 +37,14 @@
 }
 
 #tabs .tab > a,
-#minitabs .tab > a {
+#minitabs .tab > a,
+.sub-panels .tab > a {
 	display: inline-flex;
 	align-items: center;
+	width: auto;
+	max-width: none;
+	overflow: visible;
+	white-space: nowrap;
 	padding: var(--pd-space-2) var(--pd-space-4);
 	background-color: var(--pd-surface-low);
 	background-image: none;
@@ -377,6 +382,31 @@ table.table1 tbody td {
 	color: var(--pd-text);
 	font-variant-numeric: tabular-nums;
 	vertical-align: middle;
+}
+
+/* Attachments table / plupload panel */
+.file-list-container,
+#file-list-container {
+	background-color: var(--pd-surface-low);
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-md);
+	padding: var(--pd-space-2);
+	overflow-x: auto;
+}
+
+.file-list-container table.table1,
+#file-list-container table.table1 {
+	width: 100%;
+	table-layout: auto;
+}
+
+.file-list-container table.table1 thead th,
+#file-list-container table.table1 thead th {
+	white-space: nowrap;
+}
+
+.file-progress-bar {
+	background-color: var(--pd-primary-container);
 }
 
 /* Responsive stacking */
