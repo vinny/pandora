@@ -3,7 +3,7 @@
 
 	const THEME_KEY = 'pandora-theme';
 	const LAYOUT_KEY = 'pandora-layout';
-	const VALID_LAYOUTS = ['classic', 'cards-full', 'cards-sidebar'];
+	const VALID_LAYOUTS = ['cards-full', 'cards-sidebar'];
 
 	function writeStorage(key, value) {
 		try {
@@ -55,7 +55,7 @@
 
 		const current = VALID_LAYOUTS.includes(root.dataset.pandoraLayout)
 			? root.dataset.pandoraLayout
-			: 'classic';
+			: 'cards-full';
 		syncButtons(current);
 
 		buttons.forEach(function (btn) {
