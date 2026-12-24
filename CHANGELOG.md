@@ -28,6 +28,7 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - Updated `theme/stylesheet.css` to import `../../prosilver/theme/stylesheet.css` followed by Pandora's modular CSS files.
 - Updated `template/overall_header.html`, `template/navbar_header.html`, `template/navbar_footer.html`, `template/overall_footer.html`, `template/forumlist_body.html`, and `template/index_body.html` with minimal overrides while keeping phpBB 4 template events intact.
 - Added Pandora style author credit below `CREDIT_LINE` in `template/overall_footer.html`.
+- Fixed header logo and sitename contrast in light mode (overrode `prosilver`'s `.headerbar h1` `#eaf8ff` color).
 - Adjusted header PM and notification badge size (`20px`) and offset (`-6px`) in `theme/pandora-header.css` so icons stay clearly visible.
 - Fixed remaining `prosilver` color leaks across moderators/subforums labels, notifications dropdown, FAQ, UCP/MCP/profile detail lists (`dl.details`), form labels/fieldsets, checkboxes/radios, submit button alignment, and mobile user dropdown text labels.
 - Fixed notifications dropdown inner padding/hover/`mark_read` colors, MCP table header contrast, search result card widths, button hover shadows/colors, and centered submit button bars.
