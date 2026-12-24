@@ -1,5 +1,17 @@
 /* Pandora control panels (UCP & MCP) */
 
+/* Control panel page titles */
+.ucp-title,
+#page-body > h2 {
+	color: var(--pd-text);
+	font-size: var(--pd-text-display);
+	font-weight: 700;
+	line-height: 1.25;
+	margin: 0 0 var(--pd-space-4);
+	overflow-wrap: break-word;
+	min-width: 0;
+}
+
 /* Top tab bar */
 .tabs,
 #tabs,
@@ -85,7 +97,7 @@
 	min-width: 0;
 }
 
-.panel.bg3 > .inner {
+.panel.bg3 > .inner > div {
 	display: grid;
 	grid-template-columns: 240px minmax(0, 1fr);
 	gap: var(--pd-space-5);
@@ -363,7 +375,7 @@ table.table1 tbody td {
 
 /* Responsive stacking */
 @media (max-width: 900px) {
-	.panel.bg3 > .inner {
+	.panel.bg3 > .inner > div {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
