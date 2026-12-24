@@ -12,6 +12,6 @@
     "extra": {
         "display-name": "Pandora",
         "phpbb-version": "4.0.0-a1",
-        "parent-style": ""
+        "parent-style": "prosilver"
     }
 }
