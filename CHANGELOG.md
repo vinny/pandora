@@ -31,6 +31,7 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - Added Pandora style author credit below `CREDIT_LINE` in `template/overall_footer.html`.
 - Fixed header logo and sitename contrast in light mode (overrode `prosilver`'s `.headerbar h1` `#eaf8ff` color and hardcoded white `logo.svg` fill).
 - Fixed blockquote `cite` alignment in `theme/pandora-viewtopic.css` so the quote icon, author, and date stay on one line with tighter spacing.
+- Fixed `.contact-icons a:hover` background in `theme/pandora-viewtopic.css` so contact icons remain legible in dark mode.
 - Added the light/dark color palette table to `README.md`.
 - Adjusted header PM and notification badge size (`20px`) and offset (`-6px`) in `theme/pandora-header.css` so icons stay clearly visible.
 - Fixed remaining `prosilver` color leaks across moderators/subforums labels, notifications dropdown, FAQ, UCP/MCP/profile detail lists (`dl.details`), form labels/fieldsets, checkboxes/radios, submit button alignment, and mobile user dropdown text labels.
