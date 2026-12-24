@@ -19,6 +19,7 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - `theme/pandora-posting.css` styling subject input, BBCode toolbar, message textarea, and the attached tab-strip frame for Options, Attachments, and Poll panels.
 - `theme/print.css` importing `../../prosilver/theme/print.css`.
 - `theme/plupload.css` importing `../../prosilver/theme/plupload.css` so attachment status icons resolve cleanly.
+- `theme/svg/logo.svg` using `fill="currentColor"` so the site logo adapts to light/dark mode and can be replaced directly inside Pandora.
 - `table.zebra-list` cell overrides (`td`) and tab `margin`/`flex-shrink` fixes so attachment rows and tabs display cleanly without clipping.
 - Positioned `#file-total-progress` absolutely inside `#attach-panel-tab > a` so it no longer squeezes the `Attachments` tab label.
 - `README.md` with installation, configuration, and structure documentation.
