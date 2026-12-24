@@ -38,6 +38,37 @@ Edit `template/pandora_config.html` to change the defaults:
 
 Replace `theme/svg/logo.svg` with your own SVG logo. If your logo uses a single color, set `fill="currentColor"` on its `<g>` or `<path>` elements so it adapts automatically to light and dark mode.
 
+## Color Palette
+
+All colors are defined as CSS custom properties in `theme/pandora-tokens.css`:
+
+| Token | Light (default) | Dark | Usage |
+| :--- | :--- | :--- | :--- |
+| `--pd-bg` | `#F9F9FD` | `#111316` | Page background |
+| `--pd-surface` | `#FFFFFF` | `#17191C` | Primary card and content surface |
+| `--pd-surface-low` | `#F3F3F7` | `#1D2024` | Navbar, sidebars, inputs, breadcrumbs |
+| `--pd-surface-container` | `#EDEDF2` | `#25292E` | Subtle controls, hover backgrounds |
+| `--pd-surface-high` | `#E8E8EC` | `#2E3339` | Category/table headers, elevated hover |
+| `--pd-surface-highest` | `#E2E2E6` | `#383E45` | Read forum icon badge |
+| `--pd-text` | `#1A1C1F` | `#F3F4F5` | Primary text and headings |
+| `--pd-text-muted` | `#45474A` | `#AEB4BB` | Secondary text, labels, metadata |
+| `--pd-outline` | `#76777B` | `#76777B` | Stronger borders |
+| `--pd-outline-variant` | `#C6C6CA` | `#383E45` | Subtle `1px` borders and dividers |
+| `--pd-primary` | `#9C4500` | `#FFB68E` | Links and text-safe accent |
+| `--pd-on-primary` | `#FFFFFF` | `#542200` | Text on `--pd-primary` |
+| `--pd-primary-container` | `#F07827` | `#F07827` | Primary buttons, active states, unread accent |
+| `--pd-on-primary-container` | `#331200` | `#17191C` | Text on `--pd-primary-container` |
+| `--pd-secondary` | `#58623F` | `#C0CCA0` | Secondary accent |
+| `--pd-on-secondary` | `#FFFFFF` | `#2A3415` | Text on `--pd-secondary` |
+| `--pd-secondary-container` | `#D9E5B8` | `#414B29` | Rules, announcements, success boxes |
+| `--pd-on-secondary-container` | `#2A3415` | `#DCE8BB` | Text on `--pd-secondary-container` |
+| `--pd-tertiary` | `#006590` | `#89CEFF` | Post links, feed/last-post icons |
+| `--pd-error` | `#BA1A1A` | `#FFB4AB` | Error text and borders |
+| `--pd-error-container` | `#FFDAD6` | `#93000A` | Error box background |
+| `--pd-on-error-container` | `#93000A` | `#FFDAD6` | Text on error boxes |
+| `--pd-success` | `#16A34A` | `#4ADE80` | Online and success indicators |
+| `--pd-warning` | `#D97706` | `#FBBF24` | Warning indicators |
+
 ## File Structure
 
 ```text
