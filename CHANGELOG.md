@@ -17,6 +17,7 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - `theme/pandora-responsive.css` for small mobile polish and basic RTL (`body.rtl`) compatibility.
 - `theme/pandora-cp.css` for UCP and MCP tabs, sidebar navigation, forms, lists, and tables.
 - `theme/print.css` importing `../../prosilver/theme/print.css`.
+- `theme/plupload.css` importing `../../prosilver/theme/plupload.css` so attachment status icons resolve cleanly.
 - `README.md` with installation, configuration, and structure documentation.
 
 ### Changed
