@@ -34,6 +34,10 @@ Edit `template/pandora_config.html` to change the defaults:
 - `show_theme_toggle()` — `'1'` to show, `'0'` to hide
 - `show_layout_switcher()` — `'1'` to show, `'0'` to hide
 
+### Replacing the Logo
+
+Replace `theme/svg/logo.svg` with your own SVG logo. If your logo uses a single color, set `fill="currentColor"` on its `<g>` or `<path>` elements so it adapts automatically to light and dark mode.
+
 ## File Structure
 
 ```text
@@ -51,13 +55,20 @@ styles/pandora/
 │   ├── pandora.js
 │   └── pandora_config.html
 └── theme/
+    ├── svg/
+    │   └── logo.svg
+    ├── pandora-colours.css
+    ├── pandora-cp.css
     ├── pandora-footer.css
     ├── pandora-header.css
     ├── pandora-index.css
+    ├── pandora-posting.css
     ├── pandora-responsive.css
     ├── pandora-tokens.css
     ├── pandora-viewforum.css
     ├── pandora-viewtopic.css
+    ├── plupload.css
+    ├── print.css
     └── stylesheet.css
 ```
 
