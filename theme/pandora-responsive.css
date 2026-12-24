@@ -48,9 +48,7 @@
 
 /* Basic RTL compatibility */
 body.rtl ul.topiclist.forums > li.row dt .list-inner,
-body.rtl ul.topiclist.topics > li.row dt .list-inner,
-[data-pandora-layout="cards-full"] body.rtl ul.topiclist.forums > li.row dt .list-inner,
-[data-pandora-layout="cards-sidebar"] body.rtl ul.topiclist.forums > li.row dt .list-inner {
+body.rtl ul.topiclist.topics > li.row dt .list-inner {
 	padding-left: 0;
 	padding-right: 54px;
 }
@@ -61,8 +59,7 @@ body.rtl .forumbg li.header dl.row-item dt .list-inner {
 	padding-right: 0;
 }
 
-[data-pandora-layout="cards-full"] body.rtl ul.topiclist.forums .forum-image,
-[data-pandora-layout="cards-sidebar"] body.rtl ul.topiclist.forums .forum-image {
+body.rtl ul.topiclist.forums .forum-image {
 	float: left;
 	margin: 0 var(--pd-space-3) var(--pd-space-2) 0;
 }
