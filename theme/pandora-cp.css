@@ -409,9 +409,29 @@ table.table1 tbody td {
 }
 
 .file-list-container table.table1 tbody tr,
-#file-list-container table.table1 tbody tr {
+#file-list-container table.table1 tbody tr,
+table.table1.zebra-list tbody tr:nth-child(odd),
+#file-list-container table.table1.zebra-list tbody tr:nth-child(odd) {
 	background-color: var(--pd-surface);
 	border-bottom: 1px solid var(--pd-outline-variant);
+}
+
+table.table1.zebra-list tbody tr:nth-child(even),
+#file-list-container table.table1.zebra-list tbody tr:nth-child(even) {
+	background-color: var(--pd-surface-low);
+	border-bottom: 1px solid var(--pd-outline-variant);
+}
+
+.file-list-container .file-status.file-working {
+	background: url("../../prosilver/theme/images/plupload/throbber.gif") no-repeat center;
+}
+
+.file-list-container .file-status.file-uploaded {
+	background: url("../../prosilver/theme/images/plupload/done.gif") no-repeat center;
+}
+
+.file-list-container .file-status.file-error {
+	background: url("../../prosilver/theme/images/plupload/error.gif") no-repeat center;
 }
 
 .file-list-container table.table1 tbody td,
