@@ -86,12 +86,21 @@ th a:hover {
 	background-color: var(--pd-surface-container);
 }
 
+table.zebra-list tr:nth-child(odd) td,
 ul.zebra-list li:nth-child(odd) {
 	background-color: var(--pd-surface);
 }
 
+table.zebra-list tr:nth-child(even) td,
 ul.zebra-list li:nth-child(even) {
 	background-color: var(--pd-surface-low);
+}
+
+table.table1 tbody tr:hover,
+table.table1 tbody tr.hover,
+table.table1 tbody tr:hover td {
+	background-color: var(--pd-surface-high);
+	color: var(--pd-text);
 }
 
 .panel {
