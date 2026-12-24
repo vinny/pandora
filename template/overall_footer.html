@@ -47,10 +47,16 @@
 				<!-- ENDIF -->
 			</div>
 
-			<a class="pandora-back-top" href="#top" title="{{ lang('BACK_TO_TOP') }}">
-				<span>{{ lang('BACK_TO_TOP') }}</span>
-				{{ Icon('font', 'arrow-up', '', true) }}
-			</a>
+			<div class="pandora-footer-utils">
+				{% EVENT overall_footer_timezone_before %}
+				<span class="pandora-footer-timezone">{{ S_TIMEZONE }}</span>
+				{% EVENT overall_footer_timezone_after %}
+				{% if not S_IS_BOT %}
+					<a class="footer-link pandora-footer-cookies" href="{{ U_DELETE_COOKIES }}" data-ajax="true" data-refresh="true" role="menuitem">
+						{{ Icon('font', 'trash', lang('DELETE_COOKIES'), false) }}
+					</a>
+				{% endif %}
+			</div>
 		</div>
 	</div>
 
