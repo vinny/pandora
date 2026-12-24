@@ -103,6 +103,22 @@
 	padding: var(--pd-space-1) var(--pd-space-2);
 }
 
+.action-bar .search-box .button-search,
+.action-bar .search-box .button-search-end {
+	background: transparent;
+	border: none;
+	color: var(--pd-text-muted);
+	padding: var(--pd-space-1) var(--pd-space-2);
+	border-radius: var(--pd-radius-full);
+	cursor: pointer;
+}
+
+.action-bar .search-box .button-search:hover,
+.action-bar .search-box .button-search-end:hover {
+	background-color: var(--pd-surface-container);
+	color: var(--pd-text);
+}
+
 /* Pagination */
 .pagination ul {
 	display: flex;
@@ -302,6 +318,24 @@ ul.topiclist.topics dd.lastpost {
 	line-height: 1.45;
 }
 
+/* Inline topic-row pagination (keep icon aligned with page buttons) */
+ul.topiclist.topics .row .pagination {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--pd-space-1);
+	float: right;
+	margin: 2px 0 0;
+}
+
+ul.topiclist.topics .row .pagination span,
+ul.topiclist.topics .row .pagination ul {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--pd-space-1);
+	margin: 0;
+	padding: 0;
+}
+
 /* Announcement accent */
 .forumbg.announcement li.header {
 	background-color: var(--pd-secondary-container);
@@ -311,14 +345,53 @@ ul.topiclist.topics dd.lastpost {
 	color: var(--pd-on-secondary-container);
 }
 
-/* Display options bar & rules */
+/* Display options dropdown (vertical stack, mobile-safe) */
 .display-options {
 	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
+	flex-direction: column;
+	align-items: stretch;
 	gap: var(--pd-space-2);
 	color: var(--pd-text-muted);
 	font-size: var(--pd-text-xs);
+	min-width: 220px;
+	max-width: 280px;
+	box-sizing: border-box;
+}
+
+.dropdown .dropdown-contents.display-options {
+	padding: var(--pd-space-3);
+}
+
+.display-options label {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--pd-space-2);
+	margin: 0;
+	white-space: nowrap;
+}
+
+.display-options select {
+	background-color: var(--pd-surface-low);
+	color: var(--pd-text);
+	border: 1px solid var(--pd-outline-variant);
+	border-radius: var(--pd-radius-sm);
+	padding: 4px 8px;
+	font-size: var(--pd-text-xs);
+}
+
+.display-options input[type="submit"],
+.display-options .button {
+	align-self: flex-end;
+	margin-top: var(--pd-space-1);
+}
+
+.dropdown .pointer {
+	border-color: var(--pd-outline-variant) transparent;
+}
+
+.dropdown .pointer-inner {
+	border-color: var(--pd-surface) transparent;
 }
 
 div.rules {
