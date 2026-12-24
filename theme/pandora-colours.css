@@ -177,7 +177,7 @@ fieldset.submit-buttons {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	justify-content: flex-end;
+	justify-content: center;
 	gap: var(--pd-space-2);
 	padding: var(--pd-space-3) 0 0;
 	margin: var(--pd-space-2) 0 0;
@@ -191,19 +191,33 @@ fieldset.submit-buttons {
 }
 
 /* Buttons, inputs, forms & modals */
-.button {
+.button,
+a.button,
+button.button,
+input.button {
 	background-image: none;
 	background-color: var(--pd-surface);
 	border-color: var(--pd-outline-variant);
 	color: var(--pd-text);
+	box-shadow: none;
+	text-shadow: none;
 }
 
 .button:hover,
-.button:focus {
+.button:focus,
+a.button:hover,
+a.button:focus,
+button.button:hover,
+button.button:focus,
+input.button:hover,
+input.button:focus {
 	background-image: none;
 	background-color: var(--pd-surface-container);
 	border-color: var(--pd-outline);
 	color: var(--pd-text);
+	box-shadow: none;
+	text-shadow: none;
+	text-decoration: none;
 }
 
 input.button1,
@@ -213,6 +227,8 @@ a.button1,
 	background-color: var(--pd-primary-container);
 	border-color: var(--pd-primary-container);
 	color: var(--pd-on-primary-container);
+	box-shadow: none;
+	text-shadow: none;
 }
 
 input.button1:hover,
@@ -222,6 +238,8 @@ a.button1:hover,
 	background-color: var(--pd-primary);
 	border-color: var(--pd-primary);
 	color: var(--pd-on-primary);
+	box-shadow: none;
+	text-shadow: none;
 }
 
 input.button2,
@@ -231,6 +249,8 @@ a.button2,
 	background-color: var(--pd-surface-low);
 	border-color: var(--pd-outline-variant);
 	color: var(--pd-text);
+	box-shadow: none;
+	text-shadow: none;
 }
 
 input.button2:hover,
@@ -239,6 +259,9 @@ a.button2:hover,
 	background-image: none;
 	background-color: var(--pd-surface-container);
 	border-color: var(--pd-outline);
+	color: var(--pd-text);
+	box-shadow: none;
+	text-shadow: none;
 }
 
 .inputbox,
@@ -322,12 +345,18 @@ div.rules a {
 	color: var(--pd-on-secondary-container);
 }
 
-/* Notifications dropdown */
+/* Notifications dropdown (flush inner rows, dark-safe hover & mark_read) */
+.dropdown-extended .dropdown-contents {
+	padding: 0;
+	overflow: hidden;
+}
+
 .dropdown-extended .header {
 	background-color: var(--pd-surface-low);
 	background-image: none;
 	border-bottom: 1px solid var(--pd-outline-variant);
 	color: var(--pd-text);
+	padding: var(--pd-space-2) var(--pd-space-3);
 }
 
 .dropdown-extended .header a {
@@ -348,21 +377,47 @@ div.rules a {
 	color: var(--pd-primary);
 }
 
-.dropdown-extended ul li {
+.dropdown-extended ul li,
+.dropdown-extended ul li.bg1,
+.dropdown-extended ul li.bg2,
+.dropdown-extended ul li.bg3 {
+	background-color: var(--pd-surface);
 	border-top-color: var(--pd-outline-variant);
 	color: var(--pd-text-muted);
 }
 
-.dropdown-extended ul li:hover {
-	background-color: var(--pd-surface-low);
-}
-
-.dropdown-extended .notification_text {
+.dropdown-extended ul li:hover,
+.dropdown-extended ul li.bg1:hover,
+.dropdown-extended ul li.bg2:hover,
+.dropdown-extended ul li.bg3:hover,
+.dropdown-extended ul li a:hover {
+	background-color: var(--pd-surface-high);
 	color: var(--pd-text);
 }
 
-.notification_list p.notification-time {
+.dropdown-extended .notification_text,
+.dropdown-extended ul li:hover .notification_text,
+.dropdown-extended ul li:hover .notification_title {
+	color: var(--pd-text);
+}
+
+.dropdown-extended .notification_time,
+.notification_list p.notification-time,
+.dropdown-extended ul li:hover p.notification-time {
 	color: var(--pd-text-muted);
+}
+
+.dropdown-extended .mark_read,
+.dropdown-extended ul li:hover .mark_read {
+	background-color: var(--pd-surface-container);
+	border-color: var(--pd-outline-variant);
+	color: var(--pd-primary);
+}
+
+.dropdown-extended .mark_read:hover {
+	background-color: var(--pd-primary-container);
+	border-color: var(--pd-primary-container);
+	color: var(--pd-on-primary-container);
 }
 
 .notification_list li.bg2 {
