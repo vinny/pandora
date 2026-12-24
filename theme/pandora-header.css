@@ -401,11 +401,12 @@ ul.nav-main .header-avatar:hover {
 }
 
 /* Shared breadcrumbs bar (top #nav-breadcrumbs & footer #nav-footer) */
-.nav-breadcrumbs {
+ul.nav-breadcrumbs.navlinks {
 	margin: 0 0 var(--pd-space-4);
 	padding: var(--pd-space-2) var(--pd-space-3);
 	background-color: var(--pd-surface-low);
 	border: 1px solid var(--pd-outline-variant);
+	border-top-color: var(--pd-outline-variant);
 	border-radius: var(--pd-radius-md);
 	list-style: none;
 }
@@ -419,13 +420,8 @@ ul.nav-main .header-avatar:hover {
 	margin: 0;
 	padding: 0;
 	min-width: 0;
-}
-
-#nav-footer .breadcrumbs {
-	padding: var(--pd-space-1) var(--pd-space-3);
-	background-color: var(--pd-surface-low);
-	border: 1px solid var(--pd-outline-variant);
-	border-radius: var(--pd-radius-md);
+	border: none;
+	background: transparent;
 }
 
 .nav-breadcrumbs .crumb,
