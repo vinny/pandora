@@ -1,3 +1,4 @@
+{% import 'pandora_config.html' as pandora_cfg -%}
 <div class="navbar" role="navigation">
 	<div class="inner">
 
@@ -201,6 +202,15 @@
 
 				{% EVENT navbar_header_logged_out_content %}
 
+			{% endif %}
+
+			{% if pandora_cfg.show_theme_toggle() == '1' %}
+				<li class="rightside">
+					<button type="button" class="pandora-theme-toggle" data-pandora-theme-toggle aria-pressed="false" aria-label="Toggle color theme" title="Toggle color theme">
+						<span class="pandora-icon-moon">{{ Icon('font', 'moon', '', true) }}</span>
+						<span class="pandora-icon-sun">{{ Icon('font', 'sun', '', true) }}</span>
+					</button>
+				</li>
 			{% endif %}
 		</ul>
 	</div>
