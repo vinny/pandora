@@ -31,16 +31,17 @@ jobs:
           fi
           echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
           echo "prev=$PREV" >> "$GITHUB_OUTPUT"
-          if [ "$CURRENT" = "$PREV" ]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$CURRENT" != "$PREV" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Check if tag already exists
         if: steps.version.outputs.changed == 'true'
         id: tag
         run: |
+          git fetch --tags --quiet
           TAG="v${{ steps.version.outputs.current }}"
           if git rev-parse "$TAG" >/dev/null 2>&1; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
