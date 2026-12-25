@@ -1,6 +1,7 @@
 name: Lint JS
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'template/*.js'
