@@ -57,7 +57,10 @@ jobs:
         run: |
           npm run build:css
           VERSION="${{ steps.version.outputs.current }}"
-          git archive --format=zip --prefix=pandora/ -o "pandora-${VERSION}.zip" HEAD
+          mkdir -p dist/pandora
+          cp -r template theme composer.json license.txt dist/pandora/
+          (cd dist && zip -r "../pandora_${VERSION}.zip" pandora)
+          rm -rf dist
 
       - name: Create GitHub Release
         if: steps.version.outputs.changed == 'true' && steps.tag.outputs.exists == 'false'
@@ -70,7 +73,7 @@ jobs:
           case "$VERSION" in
             *-*) PRERELEASE_FLAG="--prerelease" ;;
           esac
-          gh release create "$TAG" "pandora-${VERSION}.zip" \
+          gh release create "$TAG" "pandora_${VERSION}.zip" \
             --title "Pandora ${VERSION}" \
             --generate-notes \
             $PRERELEASE_FLAG
