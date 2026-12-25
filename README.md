@@ -5,7 +5,7 @@
 [![Lint Twig](https://github.com/vinny/pandora/actions/workflows/lint-twig.yml/badge.svg)](https://github.com/vinny/pandora/actions/workflows/lint-twig.yml)
 [![Lint Meta](https://github.com/vinny/pandora/actions/workflows/lint-meta.yml/badge.svg)](https://github.com/vinny/pandora/actions/workflows/lint-meta.yml)
 
-[![Template Events](https://img.shields.io/github/actions/workflow/status/vinny/pandora/lint-events.yml?branch=master&style=for-the-badge&label=phpBB%204%20Template%20Events&logo=githubactions&logoColor=white)](https://github.com/vinny/pandora/actions/workflows/lint-events.yml)
+[![Template Events](https://github.com/vinny/pandora/actions/workflows/lint-events.yml/badge.svg?branch=master)](https://github.com/vinny/pandora/actions/workflows/lint-events.yml) — **All phpBB 4 `prosilver` template events verified**
 
 A clean, modern child style for **phpBB 4** inheriting from `prosilver`.
 
