@@ -126,25 +126,6 @@
 	color: var(--pd-primary);
 }
 
-/* Keep native prosilver icon shape & positioning; override colors only */
-.row-item-link {
-	background-color: var(--pd-surface-highest);
-}
-
-.row-item-link.unread {
-	background-color: var(--pd-primary-container);
-}
-
-.c-forum-row-icon,
-.c-forum-row-icon:hover {
-	color: var(--pd-text-muted);
-}
-
-.row-item-link.unread .c-forum-row-icon,
-.row-item-link.unread .c-forum-row-icon:hover {
-	color: var(--pd-on-primary-container);
-}
-
 /* 2-column forum card grid */
 ul.topiclist.forums {
 	display: grid;
