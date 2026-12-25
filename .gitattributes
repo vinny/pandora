@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.gif binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+
+# Exclude dev & CI files from release archives
+.github/ export-ignore
+scripts/ export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
+.stylelintrc.json export-ignore
+eslint.config.mjs export-ignore
+package.json export-ignore
+package-lock.json export-ignore
