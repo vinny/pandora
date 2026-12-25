@@ -47,6 +47,7 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - Scoped UCP/MCP `.panel.bg3 > .inner > div` grid to `:has(> #cp-menu)` so `#attach-panel` and `#file-list-container` keep their native visibility and full width.
 
 ### Removed
+- Excluded source `theme/pandora-*.css` modules from release zip archives (only `theme/pandora.min.css` is shipped).
 - Removed unmodified inherited `prosilver` files so Pandora cleanly relies on parent-style inheritance.
 - Removed the `classic` forum index layout; `cards-full` (**Default**) is now the default alongside `cards-sidebar` (**+ Sidebar**).
 - Removed duplicate color/button/input/panel/dropdown rules across `pandora-cp.css`, `pandora-index.css`, `pandora-viewforum.css`, and `pandora-viewtopic.css` in favor of `pandora-colours.css` and `pandora-header.css`.
