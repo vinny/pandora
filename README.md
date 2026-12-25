@@ -1,7 +1,7 @@
 # Pandora
 
-[![Lint CSS](https://github.com/<OWNER>/<REPO>/actions/workflows/lint-css.yml/badge.svg)](https://github.com/<OWNER>/<REPO>/actions/workflows/lint-css.yml)
-[![Lint JS](https://github.com/<OWNER>/<REPO>/actions/workflows/lint-js.yml/badge.svg)](https://github.com/<OWNER>/<REPO>/actions/workflows/lint-js.yml)
+[![Lint CSS](https://github.com/vinny/pandora/actions/workflows/lint-css.yml/badge.svg)](https://github.com/vinny/pandora/actions/workflows/lint-css.yml)
+[![Lint JS](https://github.com/vinny/pandora/actions/workflows/lint-js.yml/badge.svg)](https://github.com/vinny/pandora/actions/workflows/lint-js.yml)
 
 A clean, modern child style for **phpBB 4** inheriting from `prosilver`.
 
