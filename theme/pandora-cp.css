@@ -286,56 +286,6 @@
 	border-top: 1px solid var(--pd-outline-variant);
 }
 
-input.button1,
-a.button1,
-.button1 {
-	background-image: none;
-	background-color: var(--pd-primary-container);
-	border: 1px solid var(--pd-primary-container);
-	border-radius: var(--pd-radius-full);
-	color: var(--pd-on-primary-container);
-	font-size: var(--pd-text-sm);
-	font-weight: 600;
-	padding: var(--pd-space-2) var(--pd-space-5);
-	cursor: pointer;
-	transition: background-color var(--pd-duration-fast) var(--pd-ease-fast),
-		border-color var(--pd-duration-fast) var(--pd-ease-fast),
-		color var(--pd-duration-fast) var(--pd-ease-fast);
-}
-
-input.button1:hover,
-a.button1:hover,
-.button1:hover {
-	background-image: none;
-	background-color: var(--pd-primary);
-	border-color: var(--pd-primary);
-	color: var(--pd-on-primary);
-}
-
-input.button2,
-a.button2,
-.button2 {
-	background-image: none;
-	background-color: var(--pd-surface-low);
-	border: 1px solid var(--pd-outline-variant);
-	border-radius: var(--pd-radius-full);
-	color: var(--pd-text);
-	font-size: var(--pd-text-sm);
-	font-weight: 600;
-	padding: var(--pd-space-2) var(--pd-space-4);
-	cursor: pointer;
-	transition: background-color var(--pd-duration-fast) var(--pd-ease-fast),
-		border-color var(--pd-duration-fast) var(--pd-ease-fast);
-}
-
-input.button2:hover,
-a.button2:hover,
-.button2:hover {
-	background-image: none;
-	background-color: var(--pd-surface-container);
-	border-color: var(--pd-outline);
-}
-
 /* Flat lists & tables (PMs, reports, queue, logs) */
 ul.cplist {
 	background-color: transparent;
