@@ -61,6 +61,7 @@ jobs:
           VERSION="${{ steps.version.outputs.current }}"
           mkdir -p dist/pandora
           cp -r template theme composer.json license.txt dist/pandora/
+          rm -f dist/pandora/theme/pandora-*.css
           (cd dist && zip -r "../pandora_${VERSION}.zip" pandora)
           rm -rf dist
 
