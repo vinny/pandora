@@ -312,12 +312,9 @@
 
 /* Poll & Quick Reply panels */
 .panel {
-	background-color: var(--pd-surface);
-	border: 1px solid var(--pd-outline-variant);
 	border-radius: var(--pd-radius-lg);
 	padding: var(--pd-space-4);
 	margin: 0 0 var(--pd-space-4);
-	color: var(--pd-text);
 }
 
 .panel .inner {
@@ -338,16 +335,9 @@
 }
 
 .inputbox {
-	background-color: var(--pd-surface-low);
-	border: 1px solid var(--pd-outline-variant);
 	border-radius: var(--pd-radius-sm);
-	color: var(--pd-text);
 	padding: var(--pd-space-2) var(--pd-space-3);
 	font-size: var(--pd-text-sm);
-}
-
-.inputbox:focus {
-	border-color: var(--pd-primary);
 }
 
 /* Responsive breakpoints */
