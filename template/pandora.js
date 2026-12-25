@@ -8,7 +8,7 @@
 	function writeStorage(key, value) {
 		try {
 			window.localStorage.setItem(key, value);
-		} catch (e) {
+		} catch {
 			// Ignore storage errors (private mode / quota)
 		}
 	}
