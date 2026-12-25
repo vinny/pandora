@@ -42,3 +42,4 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 ### Removed
 - Removed unmodified inherited `prosilver` files so Pandora cleanly relies on parent-style inheritance.
 - Removed the `classic` forum index layout; `cards-full` (**Default**) is now the default alongside `cards-sidebar` (**+ Sidebar**).
+- Removed duplicate color/button/input/panel/dropdown rules across `pandora-cp.css`, `pandora-index.css`, `pandora-viewforum.css`, and `pandora-viewtopic.css` in favor of `pandora-colours.css` and `pandora-header.css`.
