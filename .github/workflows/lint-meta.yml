@@ -1,0 +1,32 @@
+name: Lint Meta
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'composer.json'
+      - 'template/**'
+      - 'theme/**'
+      - 'scripts/check-meta.mjs'
+      - 'package.json'
+      - '.github/workflows/lint-meta.yml'
+  pull_request:
+    paths:
+      - 'composer.json'
+      - 'template/**'
+      - 'theme/**'
+      - 'scripts/check-meta.mjs'
+      - 'package.json'
+      - '.github/workflows/lint-meta.yml'
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:meta

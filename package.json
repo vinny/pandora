@@ -6,7 +6,9 @@
 	"scripts": {
 		"build:css": "node scripts/build-css.mjs",
 		"lint:css": "stylelint \"theme/pandora-*.css\"",
-		"lint:js": "eslint \"template/pandora.js\" \"scripts/*.mjs\""
+		"lint:js": "eslint \"template/pandora.js\" \"scripts/*.mjs\"",
+		"lint:meta": "node scripts/check-meta.mjs",
+		"lint:events": "node scripts/check-events.mjs"
 	},
 	"devDependencies": {
 		"@eslint/js": "^9.0.0",

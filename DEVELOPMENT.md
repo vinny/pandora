@@ -22,6 +22,8 @@ Available npm scripts:
 | `npm run build:css` | Concatenates and minifies all `theme/pandora-*.css` modules into `theme/pandora.min.css` |
 | `npm run lint:css` | Runs Stylelint against `theme/pandora-*.css` |
 | `npm run lint:js` | Runs ESLint against `template/pandora.js` and `scripts/*.mjs` |
+| `npm run lint:meta` | Validates `composer.json`, design tokens (no literal hex outside `pandora-tokens.css`, no `transition: all`), and UNIX LF line endings |
+| `npm run lint:events` | Verifies all `prosilver` `EVENT` hooks are preserved across overridden templates (accepts `PROSILVER_TEMPLATE_DIR` or CLI arg) |
 
 > Run `npm run build:css` whenever you edit any `theme/pandora-*.css` file so `theme/pandora.min.css` stays in sync. The `Lint CSS` workflow checks for uncommitted changes to the bundle.
 
@@ -86,10 +88,15 @@ styles/pandora/
 │   ├── FUNDING.yml
 │   └── workflows/
 │       ├── lint-css.yml
+│       ├── lint-events.yml
 │       ├── lint-js.yml
+│       ├── lint-meta.yml
+│       ├── lint-twig.yml
 │       └── release.yml
 ├── scripts/
-│   └── build-css.mjs
+│   ├── build-css.mjs
+│   ├── check-events.mjs
+│   └── check-meta.mjs
 ├── template/
 │   ├── forumlist_body.html
 │   ├── index_body.html
@@ -116,6 +123,8 @@ styles/pandora/
 │   ├── plupload.css
 │   ├── print.css
 │   └── stylesheet.css
+├── .stylelintrc.json
+├── .twig_cs.dist
 ├── CHANGELOG.md
 ├── composer.json
 ├── DEVELOPMENT.md
@@ -126,10 +135,13 @@ styles/pandora/
 
 ## CI & Releases
 
-Three GitHub Actions workflows live under `.github/workflows/`:
+Six GitHub Actions workflows live under `.github/workflows/`:
 
 - **`lint-css.yml`:** Runs `npm run lint:css` and verifies `theme/pandora.min.css` matches a fresh `npm run build:css`.
 - **`lint-js.yml`:** Runs `npm run lint:js` on `template/pandora.js` and `scripts/*.mjs`.
+- **`lint-twig.yml`:** Installs `friendsoftwig/twigcs` and runs `twigcs --config=.twig_cs.dist` on `template/*.html`.
+- **`lint-meta.yml`:** Runs `npm run lint:meta` to validate `composer.json`, enforce token-only colors and no `transition: all`, and check UNIX LF line endings.
+- **`lint-events.yml`:** Performs a sparse checkout of `phpbb/phpbb` (`master`) `prosilver` templates and runs `npm run lint:events` to verify every `EVENT` hook is preserved.
 - **`release.yml`:** Automatically runs when `version` in `composer.json` changes on `master`/`main` (or when triggered manually via *Run workflow*):
   1. Builds `theme/pandora.min.css`.
   2. Packages `pandora_<version>.zip` containing only `pandora/template/`, `pandora/theme/` (with `pandora.min.css`, excluding source `pandora-*.css` modules), `pandora/composer.json`, and `pandora/license.txt`.

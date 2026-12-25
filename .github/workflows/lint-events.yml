@@ -1,0 +1,41 @@
+name: Template Events
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'template/*.html'
+      - 'scripts/check-events.mjs'
+      - 'package.json'
+      - '.github/workflows/lint-events.yml'
+  pull_request:
+    paths:
+      - 'template/*.html'
+      - 'scripts/check-events.mjs'
+      - 'package.json'
+      - '.github/workflows/lint-events.yml'
+
+jobs:
+  events:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pandora
+        uses: actions/checkout@v4
+
+      - name: Checkout phpBB 4 prosilver templates
+        uses: actions/checkout@v4
+        with:
+          repository: phpbb/phpbb
+          ref: master
+          fetch-depth: 1
+          sparse-checkout: phpBB/styles/prosilver/template
+          path: phpbb
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify prosilver template events
+        env:
+          PROSILVER_TEMPLATE_DIR: phpbb/phpBB/styles/prosilver/template
+        run: npm run lint:events

@@ -1,0 +1,32 @@
+name: Lint Twig
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'template/*.html'
+      - '.twig_cs.dist'
+      - '.github/workflows/lint-twig.yml'
+  pull_request:
+    paths:
+      - 'template/*.html'
+      - '.twig_cs.dist'
+      - '.github/workflows/lint-twig.yml'
+
+jobs:
+  twigcs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+          coverage: none
+      - name: Install Twigcs
+        run: composer global require friendsoftwig/twigcs --no-interaction --no-progress
+      - name: Run Twigcs
+        run: |
+          export PATH="$(composer global config bin-dir --absolute):$PATH"
+          twigcs --config=.twig_cs.dist
