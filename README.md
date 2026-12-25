@@ -22,10 +22,11 @@ A clean, modern child style for **phpBB 4** inheriting from `prosilver`.
 
 ## Installation
 
-1. Copy the `pandora` directory into `styles/pandora/` in your phpBB 4 installation.
-2. Open the **ACP → Customise → Styles**.
-3. Click **Install** next to **Pandora**.
-4. Set Pandora as the default style if desired, then purge the cache.
+1. Download the latest `pandora_<version>.zip` from the [Releases](https://github.com/vinny/pandora/releases) page.
+2. Extract the archive and upload the `pandora` directory into `styles/pandora/` in your phpBB 4 installation.
+3. Open the **ACP → Customise → Styles**.
+4. Click **Install** next to **Pandora**.
+5. Set Pandora as the default style if desired, then purge the cache.
 
 ## Configuration
 
@@ -75,9 +76,14 @@ All colors are defined as CSS custom properties in `theme/pandora-tokens.css`:
 
 ```text
 styles/pandora/
-├── composer.json
-├── CHANGELOG.md
-├── README.md
+├── .github/
+│   ├── FUNDING.yml
+│   └── workflows/
+│       ├── lint-css.yml
+│       ├── lint-js.yml
+│       └── release.yml
+├── scripts/
+│   └── build-css.mjs
 ├── template/
 │   ├── forumlist_body.html
 │   ├── index_body.html
@@ -87,22 +93,28 @@ styles/pandora/
 │   ├── overall_header.html
 │   ├── pandora.js
 │   └── pandora_config.html
-└── theme/
-    ├── svg/
-    │   └── logo.svg
-    ├── pandora-colours.css
-    ├── pandora-cp.css
-    ├── pandora-footer.css
-    ├── pandora-header.css
-    ├── pandora-index.css
-    ├── pandora-posting.css
-    ├── pandora-responsive.css
-    ├── pandora-tokens.css
-    ├── pandora-viewforum.css
-    ├── pandora-viewtopic.css
-    ├── plupload.css
-    ├── print.css
-    └── stylesheet.css
+├── theme/
+│   ├── svg/
+│   │   └── logo.svg
+│   ├── pandora-colours.css
+│   ├── pandora-cp.css
+│   ├── pandora-footer.css
+│   ├── pandora-header.css
+│   ├── pandora-index.css
+│   ├── pandora-posting.css
+│   ├── pandora-responsive.css
+│   ├── pandora-tokens.css
+│   ├── pandora-viewforum.css
+│   ├── pandora-viewtopic.css
+│   ├── pandora.min.css
+│   ├── plupload.css
+│   ├── print.css
+│   └── stylesheet.css
+├── CHANGELOG.md
+├── composer.json
+├── license.txt
+├── package.json
+└── README.md
 ```
 
 ## Development
