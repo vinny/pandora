@@ -1,3 +1,5 @@
+<div align="center">
+
 # Pandora
 
 [![Lint CSS](https://github.com/vinny/pandora/actions/workflows/lint-css.yml/badge.svg)](https://github.com/vinny/pandora/actions/workflows/lint-css.yml)
@@ -6,7 +8,11 @@
 [![Lint Meta](https://github.com/vinny/pandora/actions/workflows/lint-meta.yml/badge.svg)](https://github.com/vinny/pandora/actions/workflows/lint-meta.yml)
 [![Template Events](https://github.com/vinny/pandora/actions/workflows/lint-events.yml/badge.svg?branch=master)](https://github.com/vinny/pandora/actions/workflows/lint-events.yml)
 
+<img src=".github/assets/pandora-icon.svg" alt="Pandora icon" width="144">
+
 A clean, modern child style for **phpBB 4** inheriting from `prosilver`.
+
+</div>
 
 ## Features
 

@@ -10,6 +10,7 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - `.gitignore` and `.gitattributes` (excluding dev/CI files from release archives).
 - GitHub Actions workflows for CSS lint, JS lint, Twig lint (`twigcs`), meta checks, template event verification, and version-triggered releases (`v<version>` from `composer.json`).
 - `.twig_cs.dist`, `scripts/check-meta.mjs`, and `scripts/check-events.mjs` for Twig, metadata/token/LF, and `prosilver` template event checks.
+- Added `.github/assets/pandora-icon.svg` and centered the title, CI badges, and icon at the top of `README.md`.
 - `license.txt` (GPL-2.0-only).
 - `DEVELOPMENT.md` covering setup, CSS architecture, color palette, file structure, CI workflows, releases, and conventions.
 - CI status badges in `README.md` (including a highlighted `phpBB 4 Template Events` badge).
