@@ -2,9 +2,14 @@
 
 All notable changes to the **Pandora** style for phpBB 4 will be documented in this file.
 
-## [1.0.0] - 2026-12-24
+## [1.0.0-a1] - 2026-12-25
 
 ### Added
+- `scripts/build-css.mjs` and generated `theme/pandora.min.css` (imported by `theme/stylesheet.css` in place of individual module imports).
+- `package.json`, `.stylelintrc.json`, and `eslint.config.mjs` for CSS and JS linting.
+- `.gitignore` and `.gitattributes` (excluding dev/CI files from release archives).
+- GitHub Actions workflows for CSS lint, JS lint, and version-triggered releases (`v<version>` from `composer.json`).
+- CI status badges and Development section in `README.md`.
 - `theme/pandora-tokens.css` with light (default) and dark mode CSS custom properties, system font stack, spacing, radii, focus styles, and reduced-motion support.
 - `theme/pandora-colours.css` replacing remaining `prosilver` colors across links, buttons, surfaces, forms, modals, alerts, notifications, and semantic icons.
 - `template/pandora_config.html` with Twig macros for admin defaults (`default_layout`, `default_theme`, `show_theme_toggle`, `show_layout_switcher`).

@@ -1,5 +1,8 @@
 # Pandora
 
+[![Lint CSS](https://github.com/<OWNER>/<REPO>/actions/workflows/lint-css.yml/badge.svg)](https://github.com/<OWNER>/<REPO>/actions/workflows/lint-css.yml)
+[![Lint JS](https://github.com/<OWNER>/<REPO>/actions/workflows/lint-js.yml/badge.svg)](https://github.com/<OWNER>/<REPO>/actions/workflows/lint-js.yml)
+
 A clean, modern child style for **phpBB 4** inheriting from `prosilver`.
 
 ## Features
@@ -101,6 +104,24 @@ styles/pandora/
     ├── print.css
     └── stylesheet.css
 ```
+
+## Development
+
+Install development dependencies (for CSS and JS linting):
+
+```bash
+npm install
+```
+
+Available scripts:
+
+```bash
+npm run build:css   # Builds theme/pandora.min.css from theme/pandora-*.css
+npm run lint:css    # Lints CSS modules with Stylelint
+npm run lint:js     # Lints JS files with ESLint
+```
+
+Run `npm run build:css` whenever you edit any `theme/pandora-*.css` file so `theme/pandora.min.css` stays up to date.
 
 ## License
 
