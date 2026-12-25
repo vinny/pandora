@@ -9,6 +9,7 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - `package.json`, `.stylelintrc.json`, and `eslint.config.mjs` for CSS and JS linting.
 - `.gitignore` and `.gitattributes` (excluding dev/CI files from release archives).
 - GitHub Actions workflows for CSS lint, JS lint, Twig lint (`twigcs`), meta checks, template event verification, and version-triggered releases (`v<version>` from `composer.json`).
+- `scripts/check-twig-syntax.php` and `.github/workflows/lint-twig-syntax.yml` (plus badge in `README.md`) to validate templates against phpBB 4's official Twig lexer/parser and report deprecation warnings.
 - `.twig_cs.dist`, `scripts/check-meta.mjs`, and `scripts/check-events.mjs` for Twig, metadata/token/LF, and `prosilver` template event checks.
 - Added `.github/assets/pandora-icon.svg` and centered the title, CI badges, and icon at the top of `README.md`.
 - `license.txt` (GPL-2.0-only).

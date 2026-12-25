@@ -1,0 +1,56 @@
+name: Twig Syntax
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'template/*.html'
+      - 'scripts/check-twig-syntax.php'
+      - '.github/workflows/lint-twig-syntax.yml'
+  pull_request:
+    paths:
+      - 'template/*.html'
+      - 'scripts/check-twig-syntax.php'
+      - '.github/workflows/lint-twig-syntax.yml'
+
+jobs:
+  twig-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Pandora
+        uses: actions/checkout@v4
+
+      - name: Checkout phpBB 4
+        uses: actions/checkout@v4
+        with:
+          repository: phpbb/phpbb
+          ref: master
+          fetch-depth: 1
+          path: phpbb
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer:v2
+          coverage: none
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer packages
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: phpbb4-composer-${{ hashFiles('phpbb/phpBB/composer.lock') }}
+          restore-keys: phpbb4-composer-
+
+      - name: Install phpBB 4 dependencies
+        working-directory: phpbb/phpBB
+        run: composer install --no-dev --no-interaction --no-progress --prefer-dist
+
+      - name: Validate templates with phpBB 4 Twig parser
+        env:
+          PHPBB_ROOT: phpbb/phpBB
+        run: php scripts/check-twig-syntax.php

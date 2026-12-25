@@ -91,12 +91,14 @@ styles/pandora/
 │       ├── lint-events.yml
 │       ├── lint-js.yml
 │       ├── lint-meta.yml
+│       ├── lint-twig-syntax.yml
 │       ├── lint-twig.yml
 │       └── release.yml
 ├── scripts/
 │   ├── build-css.mjs
 │   ├── check-events.mjs
-│   └── check-meta.mjs
+│   ├── check-meta.mjs
+│   └── check-twig-syntax.php
 ├── template/
 │   ├── forumlist_body.html
 │   ├── index_body.html
@@ -135,11 +137,12 @@ styles/pandora/
 
 ## CI & Releases
 
-Six GitHub Actions workflows live under `.github/workflows/`:
+Seven GitHub Actions workflows live under `.github/workflows/`:
 
 - **`lint-css.yml`:** Runs `npm run lint:css` and verifies `theme/pandora.min.css` matches a fresh `npm run build:css`.
 - **`lint-js.yml`:** Runs `npm run lint:js` on `template/pandora.js` and `scripts/*.mjs`.
 - **`lint-twig.yml`:** Installs `friendsoftwig/twigcs` and runs `twigcs --config=.twig_cs.dist` on `template/*.html`.
+- **`lint-twig-syntax.yml`:** Checks out `phpbb/phpbb` (`master`) and runs `scripts/check-twig-syntax.php` to validate every template with phpBB 4's official Twig lexer and parser, reporting syntax errors and deprecation warnings.
 - **`lint-meta.yml`:** Runs `npm run lint:meta` to validate `composer.json`, enforce token-only colors and no `transition: all`, and check UNIX LF line endings.
 - **`lint-events.yml`:** Performs a sparse checkout of `phpbb/phpbb` (`master`) `prosilver` templates and runs `npm run lint:events` to verify every `EVENT` hook is preserved.
 - **`release.yml`:** Automatically runs when `version` in `composer.json` changes on `master`/`main` (or when triggered manually via *Run workflow*):

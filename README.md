@@ -5,6 +5,7 @@
 [![Lint CSS](https://github.com/vinny/pandora/actions/workflows/lint-css.yml/badge.svg)](https://github.com/vinny/pandora/actions/workflows/lint-css.yml)
 [![Lint JS](https://github.com/vinny/pandora/actions/workflows/lint-js.yml/badge.svg)](https://github.com/vinny/pandora/actions/workflows/lint-js.yml)
 [![Lint Twig](https://github.com/vinny/pandora/actions/workflows/lint-twig.yml/badge.svg)](https://github.com/vinny/pandora/actions/workflows/lint-twig.yml)
+[![Twig Syntax](https://github.com/vinny/pandora/actions/workflows/lint-twig-syntax.yml/badge.svg)](https://github.com/vinny/pandora/actions/workflows/lint-twig-syntax.yml)
 [![Lint Meta](https://github.com/vinny/pandora/actions/workflows/lint-meta.yml/badge.svg)](https://github.com/vinny/pandora/actions/workflows/lint-meta.yml)
 [![Template Events](https://github.com/vinny/pandora/actions/workflows/lint-events.yml/badge.svg?branch=master)](https://github.com/vinny/pandora/actions/workflows/lint-events.yml)
 
