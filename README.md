@@ -15,6 +15,8 @@ A clean, modern child style for **phpBB 4** inheriting from `prosilver`.
 
 </div>
 
+![Pandora light and dark preview](.github/assets/pandora-preview.webp)
+
 ## Features
 
 - **Light & dark mode** driven by CSS custom properties (`theme/pandora-tokens.css`), with user toggle in the footer saved to `localStorage` and respecting `prefers-color-scheme` on first visit.
