@@ -35,16 +35,16 @@
 				<dt title="{% if forumrow.S_IS_LINK %}{{ lang('FORUM_LINK') }}{% else %}{{ forumrow.FORUM_FOLDER_IMG_ALT }}{% endif %}">
 					<a class="row-item-link{% if forumrow.S_UNREAD_FORUM %} unread{% else %} read{% endif %}" href="{forumrow.U_VIEWFORUM}">
 						{{ Icon('svg', {
-							'link-variant' : forumrow.S_IS_LINK,
-							'lock' : forumrow.S_LOCKED_FORUM,
-							'file-document-box-multiple-outline' : forumrow.S_SUBFORUMS,
-							'file-document-box-outline' : true,
+							'link-variant': forumrow.S_IS_LINK,
+							'lock': forumrow.S_LOCKED_FORUM,
+							'file-document-box-multiple-outline': forumrow.S_SUBFORUMS,
+							'file-document-box-outline': true,
 						}, '', true, 'c-forum-row-icon') }}
 					</a>
 					<div class="list-inner">
 						<!-- IF S_ENABLE_FEEDS and forumrow.S_FEED_ENABLED -->
 							<!--
-								<a class="feed-icon-forum" title="{L_FEED} - {forumrow.FORUM_NAME}" href="{{ path('phpbb_feed_forum', { forum_id : forumrow.FORUM_ID } ) }}">
+								<a class="feed-icon-forum" title="{L_FEED} - {forumrow.FORUM_NAME}" href="{{ path('phpbb_feed_forum', {forum_id: forumrow.FORUM_ID}) }}">
 									{{ Icon('font', 'square-rss', '', true, 'fas c-feed-icon') }}<span class="sr-only">{L_FEED} - {forumrow.FORUM_NAME}</span>
 								</a>
 							-->
