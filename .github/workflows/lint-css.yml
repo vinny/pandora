@@ -1,0 +1,31 @@
+name: Lint CSS
+
+on:
+  push:
+    paths:
+      - 'theme/**'
+      - '.stylelintrc.json'
+      - 'package.json'
+      - '.github/workflows/lint-css.yml'
+  pull_request:
+    paths:
+      - 'theme/**'
+      - '.stylelintrc.json'
+      - 'package.json'
+      - '.github/workflows/lint-css.yml'
+
+jobs:
+  stylelint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:css
+      - name: Verify pandora.min.css is up to date
+        run: |
+          npm run build:css
+          git diff --exit-code theme/pandora.min.css

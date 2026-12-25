@@ -1,0 +1,29 @@
+name: Lint JS
+
+on:
+  push:
+    paths:
+      - 'template/*.js'
+      - 'scripts/*.mjs'
+      - 'eslint.config.mjs'
+      - 'package.json'
+      - '.github/workflows/lint-js.yml'
+  pull_request:
+    paths:
+      - 'template/*.js'
+      - 'scripts/*.mjs'
+      - 'eslint.config.mjs'
+      - 'package.json'
+      - '.github/workflows/lint-js.yml'
+
+jobs:
+  eslint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint:js

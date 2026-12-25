@@ -1,0 +1,76 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - master
+      - main
+    paths:
+      - 'composer.json'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Check version bump
+        id: version
+        run: |
+          CURRENT=$(node -p "require('./composer.json').version")
+          if git rev-parse HEAD~1 >/dev/null 2>&1; then
+            PREV=$(git show HEAD~1:composer.json | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).version")
+          else
+            PREV=""
+          fi
+          echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
+          echo "prev=$PREV" >> "$GITHUB_OUTPUT"
+          if [ "$CURRENT" = "$PREV" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check if tag already exists
+        if: steps.version.outputs.changed == 'true'
+        id: tag
+        run: |
+          TAG="v${{ steps.version.outputs.current }}"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.version.outputs.changed == 'true' && steps.tag.outputs.exists == 'false'
+        with:
+          node-version: 22
+
+      - name: Build CSS bundle and package archive
+        if: steps.version.outputs.changed == 'true' && steps.tag.outputs.exists == 'false'
+        run: |
+          npm run build:css
+          VERSION="${{ steps.version.outputs.current }}"
+          git archive --format=zip --prefix=pandora/ -o "pandora-${VERSION}.zip" HEAD
+
+      - name: Create GitHub Release
+        if: steps.version.outputs.changed == 'true' && steps.tag.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${{ steps.version.outputs.current }}"
+          TAG="v${VERSION}"
+          PRERELEASE_FLAG=""
+          case "$VERSION" in
+            *-*) PRERELEASE_FLAG="--prerelease" ;;
+          esac
+          gh release create "$TAG" "pandora-${VERSION}.zip" \
+            --title "Pandora ${VERSION}" \
+            --generate-notes \
+            $PRERELEASE_FLAG
