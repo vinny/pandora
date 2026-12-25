@@ -132,7 +132,7 @@ Three GitHub Actions workflows live under `.github/workflows/`:
 - **`lint-js.yml`:** Runs `npm run lint:js` on `template/pandora.js` and `scripts/*.mjs`.
 - **`release.yml`:** Automatically runs when `version` in `composer.json` changes on `master`/`main` (or when triggered manually via *Run workflow*):
   1. Builds `theme/pandora.min.css`.
-  2. Packages `pandora_<version>.zip` containing only `pandora/template/`, `pandora/theme/`, `pandora/composer.json`, and `pandora/license.txt`.
+  2. Packages `pandora_<version>.zip` containing only `pandora/template/`, `pandora/theme/` (with `pandora.min.css`, excluding source `pandora-*.css` modules), `pandora/composer.json`, and `pandora/license.txt`.
   3. Creates the `v<version>` tag and publishes a GitHub Release (marked as pre-release when `<version>` contains `-`, e.g., `1.0.0-a1`).
 
 ## Conventions
