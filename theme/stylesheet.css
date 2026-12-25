@@ -6,13 +6,4 @@
 */
 
 @import url("../../prosilver/theme/stylesheet.css");
-@import url("pandora-tokens.css");
-@import url("pandora-colours.css");
-@import url("pandora-header.css");
-@import url("pandora-footer.css");
-@import url("pandora-index.css");
-@import url("pandora-viewforum.css");
-@import url("pandora-viewtopic.css");
-@import url("pandora-responsive.css");
-@import url("pandora-cp.css");
-@import url("pandora-posting.css");
+@import url("pandora.min.css");
