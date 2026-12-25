@@ -36,28 +36,16 @@
 	float: none;
 }
 
-/* Primary action button & general buttons */
+/* Primary action button & general button shape */
 .button {
-	background-image: none;
-	background-color: var(--pd-surface);
 	border: 1px solid var(--pd-outline-variant);
 	border-radius: var(--pd-radius-full);
-	color: var(--pd-text);
 	font-size: var(--pd-text-sm);
 	font-weight: 600;
 	padding: var(--pd-space-1) var(--pd-space-3);
-	box-shadow: none;
 	transition: color var(--pd-duration-fast) var(--pd-ease-fast),
 		background-color var(--pd-duration-fast) var(--pd-ease-fast),
 		border-color var(--pd-duration-fast) var(--pd-ease-fast);
-}
-
-.button:hover,
-.button:focus {
-	background-image: none;
-	background-color: var(--pd-surface-container);
-	border-color: var(--pd-outline);
-	color: var(--pd-text);
 }
 
 .action-bar .button[title*="New Topic"],
@@ -386,23 +374,12 @@ ul.topiclist.topics .row .pagination ul {
 	margin-top: var(--pd-space-1);
 }
 
-.dropdown .pointer {
-	border-color: var(--pd-outline-variant) transparent;
-}
-
-.dropdown .pointer-inner {
-	border-color: var(--pd-surface) transparent;
-}
-
 div.rules {
-	background-color: var(--pd-secondary-container);
-	color: var(--pd-on-secondary-container);
 	border-radius: var(--pd-radius-md);
 	padding: var(--pd-space-3) var(--pd-space-4);
 }
 
 div.rules a {
-	color: var(--pd-on-secondary-container);
 	font-weight: 600;
 }
 
