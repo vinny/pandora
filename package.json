@@ -1,0 +1,18 @@
+{
+	"name": "pandora-phpbb4-style",
+	"version": "1.0.0-a1",
+	"private": true,
+	"description": "Development tooling for the Pandora phpBB 4 style",
+	"scripts": {
+		"build:css": "node scripts/build-css.mjs",
+		"lint:css": "stylelint \"theme/pandora-*.css\"",
+		"lint:js": "eslint \"template/pandora.js\" \"scripts/*.mjs\""
+	},
+	"devDependencies": {
+		"@eslint/js": "^9.0.0",
+		"eslint": "^9.0.0",
+		"globals": "^16.0.0",
+		"stylelint": "^16.0.0",
+		"stylelint-config-standard": "^38.0.0"
+	}
+}
