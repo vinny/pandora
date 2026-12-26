@@ -15,6 +15,9 @@ on:
       - 'package.json'
       - '.github/workflows/lint-events.yml'
 
+permissions:
+  contents: read
+
 jobs:
   events:
     runs-on: ubuntu-latest

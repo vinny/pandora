@@ -13,6 +13,9 @@ on:
       - 'scripts/check-twig-syntax.php'
       - '.github/workflows/lint-twig-syntax.yml'
 
+permissions:
+  contents: read
+
 jobs:
   twig-syntax:
     runs-on: ubuntu-latest

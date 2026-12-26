@@ -15,6 +15,9 @@ on:
       - 'package.json'
       - '.github/workflows/lint-css.yml'
 
+permissions:
+  contents: read
+
 jobs:
   stylelint:
     runs-on: ubuntu-latest

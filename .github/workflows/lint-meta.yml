@@ -19,6 +19,9 @@ on:
       - 'package.json'
       - '.github/workflows/lint-meta.yml'
 
+permissions:
+  contents: read
+
 jobs:
   meta:
     runs-on: ubuntu-latest

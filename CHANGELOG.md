@@ -40,6 +40,7 @@ All notable changes to the **Pandora** style for phpBB 4 will be documented in t
 - Updated `theme/stylesheet.css` to import `../../prosilver/theme/stylesheet.css` followed by Pandora's modular CSS files.
 - Updated `template/overall_header.html`, `template/navbar_header.html`, `template/navbar_footer.html`, `template/overall_footer.html`, `template/forumlist_body.html`, and `template/index_body.html` with minimal overrides while keeping phpBB 4 template events intact.
 - Added Pandora style author credit below `CREDIT_LINE` in `template/overall_footer.html`.
+- Added explicit `permissions: contents: read` to all lint/check GitHub Actions workflows to resolve code scanning alerts.
 - Switched the `Template Events` badge in `README.md` to GitHub's native workflow badge so it renders correctly for private repositories.
 - Fixed Twigcs hash spacing violations in `template/overall_header.html` and `template/forumlist_body.html`.
 - Fixed header logo and sitename contrast in light mode (overrode `prosilver`'s `.headerbar h1` `#eaf8ff` color and hardcoded white `logo.svg` fill).

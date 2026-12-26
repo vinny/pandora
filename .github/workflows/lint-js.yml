@@ -17,6 +17,9 @@ on:
       - 'package.json'
       - '.github/workflows/lint-js.yml'
 
+permissions:
+  contents: read
+
 jobs:
   eslint:
     runs-on: ubuntu-latest

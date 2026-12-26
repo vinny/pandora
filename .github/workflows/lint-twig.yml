@@ -13,6 +13,9 @@ on:
       - '.twig_cs.dist'
       - '.github/workflows/lint-twig.yml'
 
+permissions:
+  contents: read
+
 jobs:
   twigcs:
     runs-on: ubuntu-latest
